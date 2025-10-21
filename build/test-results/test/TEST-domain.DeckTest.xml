@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="domain.DeckTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2025-06-17T11:05:15" hostname="dhcp-10-105-250-188.wireless.northwestern.private" time="0.189">
+  <properties/>
+  <testcase name="copyConstructor_nonNullBranch_reusesInstances()" classname="domain.DeckTest" time="0.005"/>
+  <testcase name="copyConstructor_nullBranch_createsDefaults()" classname="domain.DeckTest" time="0.001"/>
+  <testcase name="testDeckConstructor_withNull_shouldPrintWarning()" classname="domain.DeckTest" time="0.002"/>
+  <testcase name="testShuffleDeck_withControlledOrder_CAB()" classname="domain.DeckTest" time="0.128"/>
+  <testcase name="testInitializeDeck_shouldCallInsertCardAllExpectedTimes()" classname="domain.DeckTest" time="0.009"/>
+  <testcase name="testShuffleDeck_withTwoCards_shouldSwap()" classname="domain.DeckTest" time="0.001"/>
+  <testcase name="testRemoveExplodingKittens_noExplodingKitten_shouldReturnZero()" classname="domain.DeckTest" time="0.0"/>
+  <testcase name="testDrawCard_emptyDeck_shouldThrowDrawFromEmptyDeckException()" classname="domain.DeckTest" time="0.002"/>
+  <testcase name="shuffleDeck_shouldNotCallRand_whenDeckSizeIsOne()" classname="domain.DeckTest" time="0.019"/>
+  <testcase name="testInsertCard_overCapacity_shouldThrowDeckFullException()" classname="domain.DeckTest" time="0.001"/>
+  <testcase name="testInsertCard_shouldInsertAtTopAndBottom_correctly()" classname="domain.DeckTest" time="0.006"/>
+  <testcase name="testShuffleEmptyDeck_shouldRemainEmpty()" classname="domain.DeckTest" time="0.001"/>
+  <testcase name="testDeckInternalLogic_shouldKillMutants()" classname="domain.DeckTest" time="0.001"/>
+  <testcase name="testInsertCard_atExactCapacity_shouldSucceed()" classname="domain.DeckTest" time="0.0"/>
+  <system-out><![CDATA[Shuffled order: [SKIP, ATTACK, SHUFFLE]
+]]></system-out>
+  <system-err><![CDATA[Warning: Attempted to copy null Deck.
+Warning: Attempted to copy null Deck.
+Warning: Attempted to copy null Deck.
+]]></system-err>
+</testsuite>

@@ -1,0 +1,611 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Game.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">course-project</a> &gt; <a href="index.source.html" class="el_package">domain</a> &gt; <span class="el_source">Game.java</span></div><h1>Game.java</h1><pre class="source lang-java linenums">package domain;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Random;
+
+public class Game {
+	private static final String INVALID_PLAYER_INDEX_EXCEPTION
+			= &quot;The player's index is out of range.&quot;;
+	private static final String INVALID_CHANGED_PLAYER_INDEX_EXCEPTION
+			= &quot;The changed player's index is out of range.&quot;;
+	private static final String SELECTED_PLAYER_IS_DEAD_EXCEPTION
+			= &quot;The changed player is not alive.&quot;;
+	//NAME
+	private static final String INVALID_NAME_LENGTH_EXCEPTION
+			= &quot;Name cannot be empty or too long (max 10 characters).&quot;;
+	private static final String NAME_CANNOT_CONTAIN_SPACES_EXCEPTION
+			= &quot;Name cannot contain spaces.&quot;;
+	private static final String INVALID_NAME_EXCEPTION
+			= &quot;Name can only contain letters and numbers.&quot;;
+	//NOPE
+	private static final String NO_NOPE_CARD_IN_HAND_EXCEPTION
+			= &quot;The player doesn't have NOPE card.&quot;;
+
+	//Super
+	private static final String INVALID_CARD_INDEX_EXCEPTION
+			= &quot;Invalid card index for Super.&quot;;
+	private static final String NO_SUPER_CARD_EXCEPTION
+			= &quot;Player does not have a Super card.&quot;;
+	//CAT Card
+	private static final String INVALID_CAT_CARD_INDEX_EXCEPTION
+			= &quot;Invalid card index for CAT.&quot;;
+	private static final String NO_CAT_PAIR_IN_HAND_EXCEPTION
+			= &quot;The player doesn't have two matching Cat cards.&quot;;
+	private static final String TARGET_INVALID_EXCEPTION
+			= &quot;Invalid target: player is dead or has no cards.&quot;;
+
+	//REVERSE
+	private static final String INVALID_REVERSE_CARD_INDEX_EXCEPTION
+			= &quot;Invalid card index for Reverse.&quot;;
+	private static final String NOT_A_REVERSE_CARD_EXCEPTION
+			= &quot;The selected card is not a Reverse card.&quot;;
+	//Skip
+	private static final String INVALID_SKIP_CARD_INDEX_EXCEPTION
+			= &quot;Invalid card index for Skip.&quot;;
+	private static final String NOT_A_SKIP_CARD_EXCEPTION
+			= &quot;The selected card is not a Skip card.&quot;;
+
+	//Xray
+	private static final String INVALID_XRAY_CARD_INDEX_EXCEPTION
+			= &quot;Invalid card index for Xray.&quot;;
+	private static final String NOT_AN_XRAY_CARD_EXCEPTION
+			= &quot;The selected card is not a Xray card.&quot;;
+
+<span class="fc" id="L54">	private static final List&lt;CardType&gt; SUPER_ALLOWED_TYPES = Arrays.asList(</span>
+			CardType.SHUFFLE,
+			CardType.ATTACK,
+			CardType.SKIP,
+			CardType.SEE_THE_FUTURE,
+			CardType.X_RAY,
+			CardType.REVERSE,
+			CardType.NAME_CAT
+	);
+
+	private int numberOfPlayers;
+	private Deck deck;
+	private Player[] players;
+	private Random rand;
+	private int curPlayerNumOfTurns;
+<span class="fc" id="L69">	private int currentPlayerIndex = 0;</span>
+
+<span class="fc" id="L71">	private List&lt;CardType&gt; nopeStack = new java.util.ArrayList&lt;&gt;();</span>
+
+
+	private int currentPlayerTurn;
+	private int currentPlayerNumberOfTurns;
+
+	private int attackCounter;
+	private int numberOfAttacks;
+	private boolean attacked;
+
+
+<span class="fc" id="L82">	public Game(int numberOfPlayers, Deck deck, Player[] players, Random rand) {</span>
+<span class="fc" id="L83">		this.numberOfPlayers = numberOfPlayers;</span>
+<span class="fc" id="L84">		this.deck = new Deck(deck);</span>
+<span class="fc" id="L85">		this.players = new Player[numberOfPlayers];</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">		for (int i = 0; i &lt; numberOfPlayers; i++) {</span>
+<span class="fc" id="L87">			this.players[i] = players[i];</span>
+		}
+<span class="fc" id="L89">		this.rand = new Random(rand.nextLong());</span>
+<span class="fc" id="L90">		this.curPlayerNumOfTurns = 0;</span>
+<span class="fc" id="L91">		this.attackCounter = 0;</span>
+<span class="fc" id="L92">		this.numberOfAttacks = 0;</span>
+<span class="fc" id="L93">		this.attacked = false;</span>
+<span class="fc" id="L94">	}</span>
+
+	public Game(int numberOfPlayers, Deck deck, Player[] players,
+<span class="fc" id="L97">				Random rand, boolean useRawDeck) {</span>
+<span class="fc" id="L98">		this.numberOfPlayers = numberOfPlayers;</span>
+<span class="pc bpc" id="L99" title="1 of 2 branches missed.">		this.deck = useRawDeck ? deck : new Deck(deck);</span>
+<span class="fc" id="L100">		this.players = new Player[numberOfPlayers];</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">		for (int i = 0; i &lt; numberOfPlayers; i++) {</span>
+<span class="fc" id="L102">			this.players[i] = players[i];</span>
+		}
+<span class="fc" id="L104">		this.rand = new Random(rand.nextLong());</span>
+<span class="fc" id="L105">		this.curPlayerNumOfTurns = 0;</span>
+<span class="fc" id="L106">	}</span>
+
+<span class="fc" id="L108">	public Game(Game other) {</span>
+<span class="fc" id="L109">		this.numberOfPlayers = other.numberOfPlayers;</span>
+<span class="fc" id="L110">		this.deck = new Deck(other.deck);</span>
+<span class="fc" id="L111">		this.players = Arrays.copyOf(other.players,</span>
+				other.players.length);
+<span class="fc" id="L113">		this.rand = new Random(other.rand.nextLong());</span>
+<span class="fc" id="L114">		this.currentPlayerIndex = other.currentPlayerIndex;</span>
+<span class="fc" id="L115">	}</span>
+
+
+	public Deck getDeck() {
+<span class="fc" id="L119">		return new Deck(this.deck);</span>
+	}
+
+
+	public int getPlayerNumOfCards(int playerIndex) {
+<span class="fc" id="L124">		return players[playerIndex].getHandSize();</span>
+	}
+
+
+	public void playShuffle(int numberOfShuffles, int playerIndex) {
+<span class="fc bfc" id="L129" title="All 2 branches covered.">		if (checkUserOutOfBounds(playerIndex)) {</span>
+<span class="fc" id="L130">			throw new UnsupportedOperationException(INVALID_PLAYER_INDEX_EXCEPTION);</span>
+		}
+<span class="fc" id="L132">		Player currentPlayer = players[playerIndex];</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">		for (int i = 0; i &lt; numberOfShuffles; i++) {</span>
+<span class="fc" id="L134">			deck.shuffleDeck();</span>
+		}
+<span class="fc" id="L136">		int shuffleIdx = currentPlayer.getIndexOfCard(CardType.SHUFFLE);</span>
+<span class="fc" id="L137">		currentPlayer.removeCardFromHandAtIndex(shuffleIdx);</span>
+<span class="fc" id="L138">	}</span>
+
+	public int getDeckSize() {
+<span class="fc" id="L141">		return deck.getDeckSize();</span>
+	}
+	public void startAttackPhase() {
+
+<span class="fc" id="L145">		int victimIndex = currentPlayerTurn;</span>
+
+<span class="fc bfc" id="L147" title="All 2 branches covered.">		if (numberOfAttacks &gt; 0) {</span>
+			do {
+<span class="fc" id="L149">				victimIndex = (victimIndex + 1) % numberOfPlayers;</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">			} while (players[victimIndex].getIsDead());</span>
+
+<span class="fc" id="L152">			currentPlayerTurn = victimIndex;</span>
+<span class="fc" id="L153">			currentPlayerNumberOfTurns = numberOfAttacks;</span>
+
+<span class="fc" id="L155">			numberOfAttacks = 0;</span>
+<span class="fc" id="L156">			attacked = false;</span>
+
+		} else {
+
+<span class="fc" id="L160">			currentPlayerNumberOfTurns = 1;</span>
+
+<span class="pc bpc" id="L162" title="1 of 2 branches missed.">			if (players[currentPlayerTurn].getIsDead()) {</span>
+<span class="fc" id="L163">				incrementPlayerTurn();</span>
+			}
+		}
+<span class="fc" id="L166">	}</span>
+
+
+
+
+	private boolean checkUserOutOfBounds(int userIndex) {
+<span class="fc bfc" id="L172" title="All 4 branches covered.">		return userIndex &lt; 0 || userIndex &gt;= getNumberOfPlayers();</span>
+	}
+
+	public int getNumberOfPlayers() {
+<span class="fc" id="L176">		return numberOfPlayers;</span>
+	}
+
+	public Random getRand() {
+<span class="fc" id="L180">		return new Random(rand.nextLong());</span>
+	}
+
+	public Card drawCard() {
+<span class="fc" id="L184">		return deck.drawCard();</span>
+	}
+
+	public Card getCardAtIndex(int cardIndex) {
+<span class="fc" id="L188">		return deck.getCardAtIndex(cardIndex);</span>
+	}
+
+	private boolean checkIfPlayerHasCard(Player player, CardType cardType) {
+<span class="fc" id="L192">		return player.hasCard(cardType);</span>
+	}
+
+	private void insertExplodingKittenToDeckAtIndex(int insertIndex, Card explodingKittenCard) {
+<span class="fc" id="L196">		deck.insertExplodingKittenAtIndex(insertIndex, explodingKittenCard);</span>
+<span class="fc" id="L197">	}</span>
+
+	private void removeCardFromPlayerHand(Player player, int cardIndex) {
+<span class="fc" id="L200">		player.removeCardFromHandAtIndex(cardIndex);</span>
+<span class="fc" id="L201">	}</span>
+
+	public void setCurPlayerNumOfTurns(int numberOfTurns) {
+<span class="fc" id="L204">		this.curPlayerNumOfTurns = numberOfTurns;</span>
+<span class="fc" id="L205">	}</span>
+
+	public int getCurPlayerNumOfTurns() {
+<span class="fc" id="L208">		return curPlayerNumOfTurns;</span>
+	}
+
+	public int getCurNumOfAlivePlayers() {
+<span class="fc" id="L212">		int count = 0;</span>
+<span class="fc bfc" id="L213" title="All 2 branches covered.">		for (Player p : players) {</span>
+<span class="fc bfc" id="L214" title="All 2 branches covered.">			if (!p.getIsDead()) count++;</span>
+		}
+<span class="fc" id="L216">		return count;</span>
+	}
+
+	public boolean playExplodingKitten(int playerIndex) {
+<span class="fc bfc" id="L220" title="All 2 branches covered.">		if (checkUserOutOfBounds(playerIndex)) {</span>
+<span class="fc" id="L221">			throw new UnsupportedOperationException(INVALID_PLAYER_INDEX_EXCEPTION);</span>
+		}
+<span class="fc" id="L223">		Player player = players[playerIndex];</span>
+<span class="fc bfc" id="L224" title="All 2 branches covered.">		if (checkIfPlayerHasCard(player, CardType.DEFUSE)) {</span>
+<span class="fc" id="L225">			return false;</span>
+		}
+<span class="fc" id="L227">		player.setIsDead();</span>
+<span class="fc" id="L228">		setCurPlayerNumOfTurns(0);</span>
+<span class="fc" id="L229">		return true;</span>
+	}
+	public void playDefuse(int idxToInsertExplodingKitten, int playerIndex,
+	Card explodingKittenCard) {
+
+<span class="fc bfc" id="L234" title="All 2 branches covered.">		if (checkUserOutOfBounds(playerIndex)) {</span>
+<span class="fc" id="L235">			throw new UnsupportedOperationException(INVALID_PLAYER_INDEX_EXCEPTION);</span>
+		}
+		// Let any exception from insertExplodingKittenToDeckAtIndex propagate naturally
+<span class="fc" id="L238">		insertExplodingKittenToDeckAtIndex(idxToInsertExplodingKitten, explodingKittenCard);</span>
+
+<span class="fc" id="L240">		Player player = players[playerIndex];</span>
+<span class="fc" id="L241">		int defuseIdx = player.getIndexOfCard(CardType.DEFUSE);</span>
+<span class="fc" id="L242">		removeCardFromPlayerHand(player, defuseIdx);</span>
+<span class="fc" id="L243">	}</span>
+
+	public domain.Player getPlayerAtIndex(int playerIndex) {
+<span class="fc" id="L246">		return players[playerIndex];</span>
+	}
+
+
+	public Player getCurrentPlayer() {
+<span class="fc" id="L251">		return players[currentPlayerIndex];</span>
+	}
+
+
+	public void playSkipCard(int playerIndex, int cardIndex) {
+<span class="fc bfc" id="L256" title="All 2 branches covered.">		if (checkUserOutOfBounds(playerIndex)) {</span>
+<span class="fc" id="L257">			throw new UnsupportedOperationException(INVALID_PLAYER_INDEX_EXCEPTION);</span>
+		}
+<span class="fc" id="L259">		Player player = players[playerIndex];</span>
+
+<span class="fc bfc" id="L261" title="All 2 branches covered.">		if (!isValidCardIndex(player, cardIndex)) {</span>
+<span class="fc" id="L262">			throw new UnsupportedOperationException(INVALID_SKIP_CARD_INDEX_EXCEPTION);</span>
+		}
+
+<span class="fc" id="L265">		Card card = player.getCardAt(cardIndex);</span>
+<span class="fc bfc" id="L266" title="All 2 branches covered.">		if (card.getCardType() != CardType.SKIP) {</span>
+<span class="fc" id="L267">			throw new UnsupportedOperationException(NOT_A_SKIP_CARD_EXCEPTION);</span>
+		}
+
+<span class="fc" id="L270">		player.removeCardFromHandAtIndex(cardIndex);</span>
+<span class="fc" id="L271">	}</span>
+
+	// name change
+	public void playNameChange(int playerIndex, int nameChangedPlayerIndex, String newName) {
+<span class="fc bfc" id="L275" title="All 2 branches covered.">		if (checkUserOutOfBounds(playerIndex)) {</span>
+<span class="fc" id="L276">			throw new UnsupportedOperationException(</span>
+					INVALID_PLAYER_INDEX_EXCEPTION
+			);
+		}
+
+<span class="fc bfc" id="L281" title="All 2 branches covered.">		if (checkUserOutOfBounds(nameChangedPlayerIndex)) {</span>
+<span class="fc" id="L282">			throw new UnsupportedOperationException(</span>
+					INVALID_CHANGED_PLAYER_INDEX_EXCEPTION
+			);
+		}
+<span class="fc" id="L286">		Player playerToRename = players[nameChangedPlayerIndex];</span>
+<span class="fc bfc" id="L287" title="All 2 branches covered.">		if (playerToRename.getIsDead()) {</span>
+<span class="fc" id="L288">			throw new UnsupportedOperationException(SELECTED_PLAYER_IS_DEAD_EXCEPTION);</span>
+		}
+
+		// Validate name format
+<span class="fc bfc" id="L292" title="All 4 branches covered.">		if (newName == null || newName.isBlank()) {</span>
+<span class="fc" id="L293">			throw new UnsupportedOperationException(INVALID_NAME_LENGTH_EXCEPTION);</span>
+		}
+<span class="fc bfc" id="L295" title="All 2 branches covered.">		if (newName.length() &gt; 10) {</span>
+<span class="fc" id="L296">			throw new UnsupportedOperationException(INVALID_NAME_LENGTH_EXCEPTION);</span>
+		}
+
+<span class="fc bfc" id="L299" title="All 2 branches covered.">		if (newName.contains(&quot; &quot;)) {</span>
+<span class="fc" id="L300">			throw new UnsupportedOperationException(</span>
+					NAME_CANNOT_CONTAIN_SPACES_EXCEPTION
+			);
+		}
+
+<span class="fc bfc" id="L305" title="All 2 branches covered.">		if (!newName.matches(&quot;^[A-Za-z0-9]+$&quot;)) {</span>
+<span class="fc" id="L306">			throw new UnsupportedOperationException(INVALID_NAME_EXCEPTION);</span>
+		}
+
+		// Change the player's name
+<span class="fc" id="L310">		changePlayerName(nameChangedPlayerIndex, newName);</span>
+<span class="fc" id="L311">	}</span>
+
+	public void changePlayerName(int changedPlayerIndex, String newName) {
+<span class="fc" id="L314">		players[changedPlayerIndex].setPlayerName(newName);</span>
+<span class="fc" id="L315">	}</span>
+
+
+
+	private int getNextAlivePlayerIndex() {
+<span class="fc" id="L320">		int nextIndex = currentPlayerIndex;</span>
+<span class="fc" id="L321">		int count = 0;</span>
+
+		do {
+<span class="fc" id="L324">			nextIndex = (nextIndex + 1) % numberOfPlayers;</span>
+<span class="fc" id="L325">			count++;</span>
+<span class="fc bfc" id="L326" title="All 2 branches covered.">			if (count &gt;= numberOfPlayers) {</span>
+				//When all other player are dead
+<span class="fc" id="L328">				throw new IllegalStateException(&quot;No other alive players found.&quot;);</span>
+			}
+<span class="fc bfc" id="L330" title="All 2 branches covered.">		} while (players[nextIndex].getIsDead());</span>
+
+<span class="fc" id="L332">		return nextIndex;</span>
+	}
+
+
+	public Card playXRayCard(int playerIndex, int cardIndex) {
+<span class="fc bfc" id="L337" title="All 2 branches covered.">		if (checkUserOutOfBounds(playerIndex)) {</span>
+<span class="fc" id="L338">			throw new UnsupportedOperationException(INVALID_PLAYER_INDEX_EXCEPTION);</span>
+		}
+
+<span class="fc" id="L341">		Player player = players[playerIndex];</span>
+
+<span class="fc bfc" id="L343" title="All 2 branches covered.">		if (!isValidCardIndex(player, cardIndex)) {</span>
+<span class="fc" id="L344">			throw new UnsupportedOperationException(INVALID_XRAY_CARD_INDEX_EXCEPTION);</span>
+		}
+
+<span class="fc" id="L347">		Card card = player.getCardAt(cardIndex);</span>
+<span class="fc bfc" id="L348" title="All 2 branches covered.">		if (card.getCardType() != CardType.X_RAY) {</span>
+<span class="fc" id="L349">			throw new UnsupportedOperationException(NOT_AN_XRAY_CARD_EXCEPTION);</span>
+		}
+
+<span class="fc" id="L352">		player.removeCardFromHandAtIndex(cardIndex);</span>
+
+		//find next alive player
+<span class="fc" id="L355">		int targetIndex = getNextAlivePlayerIndex();</span>
+<span class="fc" id="L356">		Player targetPlayer = players[targetIndex];</span>
+
+<span class="fc bfc" id="L358" title="All 2 branches covered.">		if (targetPlayer.getHandSize() == 0) {</span>
+<span class="fc" id="L359">			return null;</span>
+			//if return null,
+			//UI should tell player the target player has no card
+		}
+
+<span class="fc" id="L364">		return targetPlayer.getCardAt(0); //return first card of next player</span>
+	}
+
+
+	private int getAlivePlayerCount() {
+<span class="fc" id="L369">		int count = 0;</span>
+<span class="fc bfc" id="L370" title="All 2 branches covered.">		for (Player p : players) {</span>
+<span class="pc bpc" id="L371" title="1 of 2 branches missed.">			if (!p.getIsDead()) count++;</span>
+		}
+<span class="fc" id="L373">		return count;</span>
+	}
+
+	public void shuffleDeck() {
+<span class="fc" id="L377">		deck.shuffleDeck();</span>
+<span class="fc" id="L378">	}</span>
+
+
+
+	public void playReverseCard(int playerIndex, int cardIndex) {
+<span class="fc bfc" id="L383" title="All 2 branches covered.">		if (checkUserOutOfBounds(playerIndex)) {</span>
+<span class="fc" id="L384">			throw new UnsupportedOperationException(INVALID_PLAYER_INDEX_EXCEPTION);</span>
+		}
+<span class="fc" id="L386">		Player player = players[playerIndex];</span>
+
+<span class="fc bfc" id="L388" title="All 2 branches covered.">		if (!isValidCardIndex(player, cardIndex)) {</span>
+<span class="fc" id="L389">			throw new UnsupportedOperationException(</span>
+					INVALID_REVERSE_CARD_INDEX_EXCEPTION);
+		}
+
+<span class="fc" id="L393">		Card card = player.getCardAt(cardIndex);</span>
+<span class="fc bfc" id="L394" title="All 2 branches covered.">		if (card.getCardType() != CardType.REVERSE) {</span>
+<span class="fc" id="L395">			throw new UnsupportedOperationException(NOT_A_REVERSE_CARD_EXCEPTION);</span>
+		}
+
+<span class="fc" id="L398">		player.removeCardFromHandAtIndex(cardIndex);</span>
+
+		//when # of player &gt;2, reverse the order
+<span class="fc bfc" id="L401" title="All 2 branches covered.">		if (getAlivePlayerCount() &gt; 2) {</span>
+<span class="fc" id="L402">			reversePlayerList();</span>
+		}
+<span class="fc" id="L404">	}</span>
+	
+	public void reversePlayerList() {
+<span class="fc" id="L407">		Player[] newPlayers = new Player[numberOfPlayers];</span>
+<span class="fc bfc" id="L408" title="All 2 branches covered.">		for (int i = 0; i &lt; numberOfPlayers; i++) {</span>
+<span class="fc" id="L409">			newPlayers[i] = players[numberOfPlayers - 1 - i];</span>
+		}
+<span class="fc" id="L411">		players = newPlayers;</span>
+		// Update currentPlayerIndex and currentPlayerTurn
+<span class="fc" id="L413">		currentPlayerIndex = numberOfPlayers - 1 - currentPlayerIndex;</span>
+<span class="fc" id="L414">		currentPlayerTurn = numberOfPlayers - 1 - currentPlayerTurn;</span>
+<span class="fc" id="L415">	}</span>
+
+
+	public boolean playNope(int playerIndex) {
+<span class="fc bfc" id="L419" title="All 2 branches covered.">		if (checkUserOutOfBounds(playerIndex)) {</span>
+<span class="fc" id="L420">			throw new UnsupportedOperationException(INVALID_PLAYER_INDEX_EXCEPTION);</span>
+		}
+<span class="fc" id="L422">		Player player = players[playerIndex];</span>
+<span class="fc bfc" id="L423" title="All 2 branches covered.">		if (!checkIfPlayerHasCard(player, CardType.NOPE)) {</span>
+<span class="fc" id="L424">			throw new UnsupportedOperationException(NO_NOPE_CARD_IN_HAND_EXCEPTION);</span>
+		}
+<span class="fc" id="L426">		int nopeIdx = player.getIndexOfCard(CardType.NOPE);</span>
+<span class="fc" id="L427">		player.removeCardFromHandAtIndex(nopeIdx);</span>
+<span class="fc" id="L428">		nopeStack.add(CardType.NOPE);</span>
+		// Odd number of Nopes: action canceled; even: action goes through
+<span class="fc bfc" id="L430" title="All 2 branches covered.">		return nopeStack.size() % 2 == 1;</span>
+	}
+	
+	public void resetNopeStack() {
+<span class="fc" id="L434">		nopeStack.clear();</span>
+<span class="fc" id="L435">	}</span>
+
+	//check if card index is valid
+	private boolean isValidCardIndex(Player p, int idx) {
+<span class="fc bfc" id="L439" title="All 4 branches covered.">		return idx &gt;= 0 &amp;&amp; idx &lt; p.getHandSize();</span>
+	}
+
+	//check if the card type is CAT Card
+	private boolean isCatCard(CardType type) {
+<span class="fc bfc" id="L444" title="All 2 branches covered.">		switch (type) {</span>
+			case CAT_ONE:
+			case CAT_TWO:
+			case CAT_THREE:
+			case CAT_FOUR:
+<span class="fc" id="L449">				return true;</span>
+			default:
+<span class="fc" id="L451">				return false;</span>
+		}
+	}
+
+	public CardType  playCatCard(int playerIndex, int index1, int index2, int targetIndex) {
+
+<span class="fc bfc" id="L457" title="All 4 branches covered.">		if (checkUserOutOfBounds(playerIndex) || checkUserOutOfBounds(targetIndex)) {</span>
+<span class="fc" id="L458">			throw new UnsupportedOperationException(INVALID_PLAYER_INDEX_EXCEPTION);</span>
+		}
+
+<span class="fc" id="L461">		Player player = players[playerIndex];</span>
+<span class="fc" id="L462">		Player target = players[targetIndex];</span>
+		
+<span class="fc bfc" id="L464" title="All 4 branches covered.">		if (!isValidCardIndex(player, index1) || !isValidCardIndex(player, index2)) {</span>
+<span class="fc" id="L465">			throw new UnsupportedOperationException(INVALID_CAT_CARD_INDEX_EXCEPTION);</span>
+		}
+
+		//get two selected card
+<span class="fc" id="L469">		Card card1 = player.getCardAt(index1);</span>
+<span class="fc" id="L470">		Card card2 = player.getCardAt(index2);</span>
+
+		//check if the same CAT card and both are CAT card
+<span class="fc bfc" id="L473" title="All 2 branches covered.">		if (card1.getCardType() != card2.getCardType()</span>
+<span class="fc bfc" id="L474" title="All 2 branches covered.">				|| (!isCatCard(card1.getCardType())) ) {</span>
+<span class="fc" id="L475">			throw new UnsupportedOperationException(</span>
+					NO_CAT_PAIR_IN_HAND_EXCEPTION);
+		}
+
+		//target player must be alive and has card
+<span class="fc bfc" id="L480" title="All 4 branches covered.">		if (target.getIsDead() || target.getHandSize() == 0) {</span>
+<span class="fc" id="L481">			throw new UnsupportedOperationException(</span>
+					TARGET_INVALID_EXCEPTION);
+		}
+
+
+<span class="fc bfc" id="L486" title="All 2 branches covered.">		if (index1 &gt;= index2) {</span>
+<span class="fc bfc" id="L487" title="All 2 branches covered.">			if (index1 == index2) {</span>
+<span class="fc" id="L488">				throw new UnsupportedOperationException(</span>
+						NO_CAT_PAIR_IN_HAND_EXCEPTION);
+			}
+<span class="fc" id="L491">			player.removeCardFromHandAtIndex(index1);</span>
+<span class="fc" id="L492">			player.removeCardFromHandAtIndex(index2);</span>
+		} else {
+<span class="fc" id="L494">			player.removeCardFromHandAtIndex(index2);</span>
+<span class="fc" id="L495">			player.removeCardFromHandAtIndex(index1);</span>
+		}
+
+		//random pick one card from target player
+<span class="fc" id="L499">		int stealIdx = rand.nextInt(target.getHandSize());</span>
+<span class="fc" id="L500">		CardType stolenType = target.removeCardFromHandAtIndex(stealIdx);</span>
+
+		//add the stolen card into current player hand
+<span class="fc" id="L503">		player.addCardToHand(new Card(stolenType));</span>
+
+<span class="fc" id="L505">		return stolenType;</span>
+	}
+	
+	public CardType playSuper(int playerIndex, int cardIndex) {
+<span class="fc bfc" id="L509" title="All 2 branches covered.">		if (checkUserOutOfBounds(playerIndex)) {</span>
+<span class="fc" id="L510">			throw new UnsupportedOperationException(INVALID_PLAYER_INDEX_EXCEPTION);</span>
+		}
+<span class="fc" id="L512">		Player player = players[playerIndex];</span>
+<span class="fc bfc" id="L513" title="All 2 branches covered.">		if (!checkIfPlayerHasCard(player, CardType.SUPER)) {</span>
+<span class="fc" id="L514">			throw new UnsupportedOperationException(NO_SUPER_CARD_EXCEPTION);</span>
+		}
+<span class="fc bfc" id="L516" title="All 4 branches covered.">		if (cardIndex &lt; 0 || cardIndex &gt;= SUPER_ALLOWED_TYPES.size()) {</span>
+<span class="fc" id="L517">			throw new UnsupportedOperationException(INVALID_CARD_INDEX_EXCEPTION);</span>
+		}
+		// Remove Super card from hand
+<span class="fc" id="L520">		int superIdx = player.getIndexOfCard(CardType.SUPER);</span>
+<span class="fc" id="L521">		player.removeCardFromHandAtIndex(superIdx);</span>
+
+<span class="fc" id="L523">		CardType cardType = SUPER_ALLOWED_TYPES.get(cardIndex);</span>
+
+<span class="fc" id="L525">		return cardType;</span>
+	}
+
+	public void playAttackCard(int cardIndex) {
+<span class="fc" id="L529">		Player player = getPlayerAtIndex(currentPlayerTurn);</span>
+<span class="fc" id="L530">		CardType type = player.removeCardFromHandAtIndex(cardIndex);</span>
+<span class="fc bfc" id="L531" title="All 2 branches covered.">		if (type != CardType.ATTACK) {</span>
+<span class="fc" id="L532">			throw new IllegalArgumentException(&quot;Not an Attack card&quot;);</span>
+		}
+<span class="fc" id="L534">		playAttack();</span>
+<span class="fc" id="L535">		currentPlayerNumberOfTurns = 0;</span>
+<span class="fc" id="L536">	}</span>
+
+	public boolean getAttacked() {
+<span class="fc" id="L539">		return attacked;</span>
+	}
+
+	public void setAttacked(boolean attacked) {
+<span class="fc" id="L543">		this.attacked = attacked;</span>
+<span class="fc" id="L544">	}</span>
+
+	public void playAttack() {
+<span class="fc" id="L547">		numberOfAttacks += currentPlayerNumberOfTurns + 2;</span>
+<span class="fc" id="L548">		currentPlayerNumberOfTurns = 0;</span>
+
+<span class="fc" id="L550">		attackCounter = currentPlayerTurn;</span>
+		do {
+<span class="fc" id="L552">			attackCounter = (attackCounter + 1) % numberOfPlayers;</span>
+<span class="fc bfc" id="L553" title="All 2 branches covered.">		} while (players[attackCounter].getIsDead());</span>
+
+<span class="fc" id="L555">		attacked = true;</span>
+<span class="fc" id="L556">	}</span>
+
+	public void setCurrentPlayerNumberOfTurns(int turns) {
+<span class="fc" id="L559">		this.currentPlayerNumberOfTurns = turns;</span>
+<span class="fc" id="L560">	}</span>
+
+	public void setCurrentPlayerTurn(int i) {
+<span class="fc bfc" id="L563" title="All 4 branches covered.">		if (i &lt; 0 || i &gt;= numberOfPlayers) {</span>
+<span class="fc" id="L564">			throw new IllegalArgumentException(&quot;Invalid player index.&quot;);</span>
+		}
+<span class="fc" id="L566">		this.currentPlayerTurn = i;</span>
+<span class="fc" id="L567">	}</span>
+
+	public void setTurnToTargetedIndexIfAttackOccurred() {
+<span class="pc bpc" id="L570" title="1 of 2 branches missed.">		if (attacked) {</span>
+<span class="fc" id="L571">			attacked = false;</span>
+<span class="fc" id="L572">			currentPlayerTurn = attackCounter;</span>
+<span class="fc bfc" id="L573" title="All 2 branches covered.">			if (players[currentPlayerTurn].getIsDead()) {</span>
+<span class="fc" id="L574">				incrementPlayerTurn();</span>
+			}
+<span class="fc" id="L576">			currentPlayerNumberOfTurns = numberOfAttacks;</span>
+<span class="fc" id="L577">			numberOfAttacks = 0;</span>
+		}
+<span class="fc" id="L579">	}</span>
+
+	public boolean checkIfPlayerDead(int index) {
+<span class="fc" id="L582">		return getPlayerAtIndex(index).getIsDead();</span>
+	}
+
+	public void incrementPlayerTurn() {
+		do {
+<span class="fc" id="L587">			currentPlayerTurn = (currentPlayerTurn + 1) % numberOfPlayers;</span>
+<span class="pc bpc" id="L588" title="1 of 2 branches missed.">		} while (checkIfPlayerDead(currentPlayerTurn));</span>
+<span class="fc" id="L589">	}</span>
+	
+	public int getPlayerTurn() {
+<span class="fc" id="L592">		return currentPlayerTurn;</span>
+	}
+
+	public int getNumberOfTurns() {
+<span class="fc" id="L596">		return currentPlayerNumberOfTurns;</span>
+	}
+
+	public int getAttackCounter() {
+<span class="fc" id="L600">		return attackCounter;</span>
+	}
+
+	public int getNumberOfAttacks() {
+<span class="fc" id="L604">		return numberOfAttacks;</span>
+	}
+
+	public void setNumberOfAttacks(int numberOfAttacks) {
+<span class="fc" id="L608">		this.numberOfAttacks = numberOfAttacks;</span>
+<span class="fc" id="L609">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,3009 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>Deck.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package domain;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.ArrayList;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Random;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public class Deck {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;private List&#60;Card&#62; deckPile;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;private Random rand;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;private int maxDeckSize;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;private Instantiator instantiator;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;private static final String DECK_FULL_EXCEPTION = &#34;Deck is full, cannot insert more cards.&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;private static final String DRAW_FROM_EMPTY_DECK_EXCEPTION =</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;&#34;Cannot draw card from empty deck.&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;private static final String NEGATIVE_INDEX_EXCEPTION =</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;&#34;Invalid index. Cannot insert into negative index.&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;private static final String INDEX_GREATER_THAN_DECK_SIZE_EXCEPTION =</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;&#34;Invalid index. Cannot insert into index greater than deck size.&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;private static final String MISMATCH_ORDER_SIZE_EXCEPTION =</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;&#34;Mismatch: The number of indices (%d) does not match the number of cards (%d).&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;private static final String INDEX_OUT_OF_RANGE_EXCEPTION =</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;&#34;Index out of range: %d. Valid range is 0 to %d.&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;public Deck(List&#60;Card&#62; deckPile, Random rand, int maxDeckSize,</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;&#9;Instantiator instantiator) {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;this.deckPile = new ArrayList&#60;&#62;(deckPile);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;this.rand = new Random(rand.nextLong());</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;this.maxDeckSize = maxDeckSize;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;this.instantiator = instantiator;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;public Deck(Deck other) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_39'/>
+39
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_39'>1</a>
+<span>
+1. &#60;init&#62; : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;if (other == null) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_40'/>
+40
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_40'>1</a>
+<span>
+1. &#60;init&#62; : removed call to java/io/PrintStream::println &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;System.err.println(&#34;Warning: Attempted to copy null Deck.&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;this.deckPile = new ArrayList&#60;&#62;();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;this.rand = new Random();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;this.maxDeckSize = 52;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;this.instantiator = new Instantiator();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;return;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_47'/>
+47
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_47'>1</a>
+<span>
+1. &#60;init&#62; : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;this.deckPile = other.deckPile != null ?</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;&#9;new ArrayList&#60;&#62;(other.deckPile) : new ArrayList&#60;&#62;();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_49'/>
+49
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_49'>1</a>
+<span>
+1. &#60;init&#62; : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;this.rand = other.rand != null ? other.rand : new Random();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_50'/>
+50
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_50'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;this.maxDeckSize = other.maxDeckSize;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;this.instantiator = other.instantiator</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_52'/>
+52
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_52'>1</a>
+<span>
+1. &#60;init&#62; : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;&#9;!= null ? other.instantiator : new Instantiator();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_53'/>
+53
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_53'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_54'/>
+54
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_54'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_55'/>
+55
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_55'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_56'/>
+56
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_56'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_57'/>
+57
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_57'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_58'/>
+58
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_58'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_59'/>
+59
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_59'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;public int getDeckSize() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_60'/>
+60
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_60'>1</a>
+<span>
+1. getDeckSize : replaced int return with 0 for domain/Deck::getDeckSize &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;return deckPile.size();</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_61'/>
+61
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_61'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_62'/>
+62
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_62'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_63'/>
+63
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_63'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;public Card getCardAtIndex(int index) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_64'/>
+64
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_64'>1</a>
+<span>
+1. getCardAtIndex : replaced return value with null for domain/Deck::getCardAtIndex &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;return deckPile.get(index);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_65'/>
+65
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_65'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_66'/>
+66
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_66'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_67'/>
+67
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_67'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;public void initializeDeck(int numberOfPlayers) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_68'/>
+68
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_68'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;final int cardAddedFiveTimes = 5;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_69'/>
+69
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_69'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;final int cardAddedFourTimes = 4;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_70'/>
+70
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_70'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;final int cardAddedThreeTimes = 3;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_71'/>
+71
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_71'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;final int cardAddedTwoTimes = 2;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_72'/>
+72
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_72'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.NOPE, cardAddedFourTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_73'/>
+73
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_73'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.ATTACK, cardAddedThreeTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_74'/>
+74
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_74'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.SHUFFLE, cardAddedThreeTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_75'/>
+75
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_75'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.SKIP, cardAddedThreeTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_76'/>
+76
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_76'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.SEE_THE_FUTURE, cardAddedThreeTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_77'/>
+77
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_77'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.CAT_ONE, cardAddedFourTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_78'/>
+78
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_78'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.CAT_TWO, cardAddedFourTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_79'/>
+79
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_79'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.CAT_THREE, cardAddedFourTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_80'/>
+80
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_80'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.CAT_FOUR, cardAddedFourTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_81'/>
+81
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_81'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.X_RAY, cardAddedThreeTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_82'/>
+82
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_82'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.NAME_CAT, cardAddedThreeTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_83'/>
+83
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_83'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.SUPER, cardAddedTwoTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_84'/>
+84
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_84'>1</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.REVERSE, cardAddedThreeTimes, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_85'/>
+85
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_85'>2</a>
+<span>
+1. initializeDeck : removed call to domain/Deck::insertCard &rarr; KILLED<br/>
+2. initializeDeck : Replaced integer subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;insertCard(CardType.DEFUSE, cardAddedFiveTimes - numberOfPlayers, false);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_86'/>
+86
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_86'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_87'/>
+87
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_87'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_88'/>
+88
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_88'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_89'/>
+89
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_89'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;public void shuffleDeck(){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_90'/>
+90
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_90'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;int totalCards = deckPile.size();</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_91'/>
+91
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_91'>2</a>
+<span>
+1. shuffleDeck : changed conditional boundary &rarr; KILLED<br/>
+2. shuffleDeck : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;while (totalCards &#62; 1){</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_92'/>
+92
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_92'>1</a>
+<span>
+1. shuffleDeck : Changed increment from -1 to 1 &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;totalCards--;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_93'/>
+93
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_93'>1</a>
+<span>
+1. shuffleDeck : Replaced integer addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;int randomIndex = rand.nextInt(totalCards + 1);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_94'/>
+94
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_94'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;Card swapTemp = deckPile.get(totalCards);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_95'/>
+95
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_95'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;deckPile.set(totalCards, deckPile.get(randomIndex));</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_96'/>
+96
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_96'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;deckPile.set(randomIndex, swapTemp);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_97'/>
+97
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_97'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_98'/>
+98
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_98'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_99'/>
+99
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_99'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_100'/>
+100
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_100'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_101'/>
+101
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_101'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_102'/>
+102
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_102'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;public void insertCard(CardType cardType, int numberOfCards, boolean bottom) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_103'/>
+103
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_103'>1</a>
+<span>
+1. insertCard : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;if (addedOutOfBounds(numberOfCards)) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_104'/>
+104
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_104'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;throw new UnsupportedOperationException</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_105'/>
+105
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_105'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;&#9;(DECK_FULL_EXCEPTION);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_106'/>
+106
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_106'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_107'/>
+107
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_107'>1</a>
+<span>
+1. insertCard : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;if (!bottom) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_108'/>
+108
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_108'>2</a>
+<span>
+1. insertCard : changed conditional boundary &rarr; KILLED<br/>
+2. insertCard : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;for (int i = 0; i &#60; numberOfCards; i++) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_109'/>
+109
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_109'>1</a>
+<span>
+1. insertCard : removed call to java/util/List::add &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;&#9;deckPile.add(deckPile.size(), instantiator.createCard(cardType));</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_110'/>
+110
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_110'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_111'/>
+111
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_111'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;} else {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_112'/>
+112
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_112'>2</a>
+<span>
+1. insertCard : changed conditional boundary &rarr; KILLED<br/>
+2. insertCard : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;for (int i = 0; i &#60; numberOfCards; i++) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_113'/>
+113
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_113'>1</a>
+<span>
+1. insertCard : removed call to java/util/List::add &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;&#9;deckPile.add(0, instantiator.createCard(cardType));</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_114'/>
+114
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_114'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_115'/>
+115
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_115'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_116'/>
+116
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_116'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_117'/>
+117
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_117'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_118'/>
+118
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_118'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;public Card drawCard() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_119'/>
+119
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_119'>1</a>
+<span>
+1. drawCard : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;if (this.deckPile.isEmpty()) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_120'/>
+120
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_120'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;throw new UnsupportedOperationException(DRAW_FROM_EMPTY_DECK_EXCEPTION);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_121'/>
+121
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_121'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_122'/>
+122
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_122'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;else {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_123'/>
+123
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_123'>1</a>
+<span>
+1. drawCard : replaced return value with null for domain/Deck::drawCard &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;return this.deckPile.remove(0);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_124'/>
+124
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_124'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_125'/>
+125
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_125'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_126'/>
+126
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_126'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_127'/>
+127
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_127'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;// for restarting the game, return the number of exploding kittens removed</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_128'/>
+128
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_128'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;public int removeExplodingKittens() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_129'/>
+129
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_129'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;int counter = 0;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_130'/>
+130
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_130'>2</a>
+<span>
+1. removeExplodingKittens : negated conditional &rarr; KILLED<br/>
+2. removeExplodingKittens : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;for (int index = 0; index &#60; getDeckSize(); index++) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_131'/>
+131
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_131'>1</a>
+<span>
+1. removeExplodingKittens : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;if (checkIfExplodingKitten(index)) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_132'/>
+132
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_132'>1</a>
+<span>
+1. removeExplodingKittens : Changed increment from 1 to -1 &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;&#9;counter++;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_133'/>
+133
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_133'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;&#9;deckPile.remove(index);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_134'/>
+134
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_134'>1</a>
+<span>
+1. removeExplodingKittens : Changed increment from -1 to 1 &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;&#9;index--;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_135'/>
+135
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_135'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_136'/>
+136
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_136'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_137'/>
+137
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_137'>1</a>
+<span>
+1. removeExplodingKittens : replaced int return with 0 for domain/Deck::removeExplodingKittens &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;return counter;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_138'/>
+138
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_138'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_139'/>
+139
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_139'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_140'/>
+140
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_140'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_141'/>
+141
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_141'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;public void insertExplodingKittenAtIndex(int indexToInsert, Card explodingKittenCard) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_142'/>
+142
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_142'>2</a>
+<span>
+1. insertExplodingKittenAtIndex : changed conditional boundary &rarr; KILLED<br/>
+2. insertExplodingKittenAtIndex : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;if (indexToInsert &#60; 0) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_143'/>
+143
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_143'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;throw new UnsupportedOperationException</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_144'/>
+144
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_144'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;&#9;&#9;&#9;(NEGATIVE_INDEX_EXCEPTION);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_145'/>
+145
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_145'>2</a>
+<span>
+1. insertExplodingKittenAtIndex : negated conditional &rarr; KILLED<br/>
+2. insertExplodingKittenAtIndex : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;} else if (indexToInsert &#62; deckPile.size()) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_146'/>
+146
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_146'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;&#9;&#9;throw new UnsupportedOperationException</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_147'/>
+147
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_147'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;&#9;&#9;&#9;(INDEX_GREATER_THAN_DECK_SIZE_EXCEPTION);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_148'/>
+148
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_148'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;} else {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_149'/>
+149
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_149'>1</a>
+<span>
+1. insertExplodingKittenAtIndex : removed call to java/util/List::add &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;&#9;deckPile.add(indexToInsert, explodingKittenCard);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_150'/>
+150
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_150'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_151'/>
+151
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_151'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_152'/>
+152
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_152'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_153'/>
+153
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_153'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_154'/>
+154
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_154'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;private boolean addedOutOfBounds(int numberOfCards) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_155'/>
+155
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_155'>4</a>
+<span>
+1. addedOutOfBounds : Replaced integer addition with subtraction &rarr; KILLED<br/>
+2. addedOutOfBounds : replaced boolean return with true for domain/Deck::addedOutOfBounds &rarr; KILLED<br/>
+3. addedOutOfBounds : changed conditional boundary &rarr; KILLED<br/>
+4. addedOutOfBounds : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;return (deckPile.size() + numberOfCards) &#62; maxDeckSize;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_156'/>
+156
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_156'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_157'/>
+157
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_157'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_158'/>
+158
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_158'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;private boolean checkIfExplodingKitten(int index) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_159'/>
+159
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_159'>2</a>
+<span>
+1. checkIfExplodingKitten : replaced boolean return with true for domain/Deck::checkIfExplodingKitten &rarr; KILLED<br/>
+2. checkIfExplodingKitten : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>&#9;&#9;return deckPile.get(index).getCardType() == CardType.EXPLODING_KITTEN;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_160'/>
+160
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_160'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>&#9;}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_161'/>
+161
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_161'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_162'/>
+162
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_162'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@53314f76_163'/>
+163
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_163'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_39'>39</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_39'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckConstructor_withNull_shouldPrintWarning()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_40'>40</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_40'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckConstructor_withNull_shouldPrintWarning()]</span></span> removed call to java/io/PrintStream::println &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_47'>47</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_47'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testDrawCardReturnsCard()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_49'>49</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_49'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:copyConstructor_nullBranch_createsDefaults()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_52'>52</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_52'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:copyConstructor_nullBranch_createsDefaults()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_60'>60</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_60'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getDeckSize<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_atExactCapacity_shouldSucceed()]</span></span> replaced int return with 0 for domain/Deck::getDeckSize &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_64'>64</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_64'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getCardAtIndex<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testShuffleDeck_withTwoCards_shouldSwap()]</span></span> replaced return value with null for domain/Deck::getCardAtIndex &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_72'>72</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_72'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_73'>73</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_73'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_74'>74</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_74'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_75'>75</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_75'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_76'>76</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_76'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_77'>77</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_77'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_78'>78</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_78'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_79'>79</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_79'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_80'>80</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_80'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_81'>81</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_81'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_82'>82</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_82'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_83'>83</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_83'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_84'>84</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_84'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_85'>85</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_85'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> removed call to domain/Deck::insertCard &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>initializeDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()]</span></span> Replaced integer subtraction with addition &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_91'>91</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_91'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>shuffleDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:shuffleDeck_shouldNotCallRand_whenDeckSizeIsOne()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>shuffleDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testShuffleEmptyDeck_shouldRemainEmpty()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_92'>92</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_92'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>shuffleDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testShuffleDeck_withTwoCards_shouldSwap()]</span></span> Changed increment from -1 to 1 &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_93'>93</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_93'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>shuffleDeck<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testShuffleDeck_withTwoCards_shouldSwap()]</span></span> Replaced integer addition with subtraction &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_103'>103</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_103'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>insertCard<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_overCapacity_shouldThrowDeckFullException()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_107'>107</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_107'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>insertCard<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_shouldInsertAtTopAndBottom_correctly()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_108'>108</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_108'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>insertCard<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_atExactCapacity_shouldSucceed()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>insertCard<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_atExactCapacity_shouldSucceed()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_109'>109</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_109'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>insertCard<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_atExactCapacity_shouldSucceed()]</span></span> removed call to java/util/List::add &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_112'>112</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_112'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>insertCard<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_shouldInsertAtTopAndBottom_correctly()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>insertCard<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_shouldInsertAtTopAndBottom_correctly()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_113'>113</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_113'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>insertCard<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_shouldInsertAtTopAndBottom_correctly()]</span></span> removed call to java/util/List::add &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_119'>119</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_119'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>drawCard<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDrawCard_emptyDeck_shouldThrowDrawFromEmptyDeckException()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_123'>123</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_123'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>drawCard<br/><b>Killed by : </b>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testDrawCardReturnsCard()]</span></span> replaced return value with null for domain/Deck::drawCard &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_130'>130</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_130'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>removeExplodingKittens<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckInternalLogic_shouldKillMutants()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>removeExplodingKittens<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testRemoveExplodingKittens_noExplodingKitten_shouldReturnZero()]</span></span> changed conditional boundary &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_131'>131</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_131'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>removeExplodingKittens<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testRemoveExplodingKittens_noExplodingKitten_shouldReturnZero()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_132'>132</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_132'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>removeExplodingKittens<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckInternalLogic_shouldKillMutants()]</span></span> Changed increment from 1 to -1 &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_134'>134</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_134'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>removeExplodingKittens<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckInternalLogic_shouldKillMutants()]</span></span> Changed increment from -1 to 1 &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_137'>137</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_137'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>removeExplodingKittens<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckInternalLogic_shouldKillMutants()]</span></span> replaced int return with 0 for domain/Deck::removeExplodingKittens &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_142'>142</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_142'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>insertExplodingKittenAtIndex<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckInternalLogic_shouldKillMutants()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>insertExplodingKittenAtIndex<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckInternalLogic_shouldKillMutants()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_145'>145</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_145'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>insertExplodingKittenAtIndex<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckInternalLogic_shouldKillMutants()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>insertExplodingKittenAtIndex<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckInternalLogic_shouldKillMutants()]</span></span> changed conditional boundary &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_149'>149</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_149'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>insertExplodingKittenAtIndex<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckInternalLogic_shouldKillMutants()]</span></span> removed call to java/util/List::add &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_155'>155</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_155'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>addedOutOfBounds<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_overCapacity_shouldThrowDeckFullException()]</span></span> Replaced integer addition with subtraction &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>addedOutOfBounds<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_atExactCapacity_shouldSucceed()]</span></span> replaced boolean return with true for domain/Deck::addedOutOfBounds &rarr; KILLED</p> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>addedOutOfBounds<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_atExactCapacity_shouldSucceed()]</span></span> changed conditional boundary &rarr; KILLED</p> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>addedOutOfBounds<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_overCapacity_shouldThrowDeckFullException()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@53314f76_159'>159</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@53314f76_159'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>checkIfExplodingKitten<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testRemoveExplodingKittens_noExplodingKitten_shouldReturnZero()]</span></span> replaced boolean return with true for domain/Deck::checkIfExplodingKitten &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>checkIfExplodingKitten<br/><b>Killed by : </b>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testRemoveExplodingKittens_noExplodingKitten_shouldReturnZero()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckInternalLogic_shouldKillMutants()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayDefuse_InvalidInsertIndex(int)]/[test-template-invocation:#2] (1 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInitializeDeck_shouldCallInsertCardAllExpectedTimes()] (3 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:copyConstructor_nullBranch_createsDefaults()] (0 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDeckConstructor_withNull_shouldPrintWarning()] (1 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:copyConstructor_nonNullBranch_reusesInstances()] (1 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:shuffleDeck_shouldNotCallRand_whenDeckSizeIsOne()] (9 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testShuffleEmptyDeck_shouldRemainEmpty()] (0 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testShuffleDeck_withTwoCards_shouldSwap()] (0 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testShuffleDeck_withControlledOrder_CAB()] (89 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayShuffle_fourTimes_deckOrderChanged_byCardType()] (4 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testRemoveExplodingKittens_noExplodingKitten_shouldReturnZero()] (0 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_shouldInsertAtTopAndBottom_correctly()] (2 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySeeTheFuture_deckOneCard_returnsOneCardType()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySeeTheFuture_deckFiveCards_returnsTopTwoCardTypes()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayShuffle_zeroTimes_deckUnchanged()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySeeTheFuture_deckTwoCards_returnsTwoCardTypes()] (11 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testDrawCard_emptyDeck_shouldThrowDrawFromEmptyDeckException()] (4 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testDrawCardReturnsCard()] (0 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_overCapacity_shouldThrowDeckFullException()] (1 ms)</li><li>domain.DeckTest.[engine:junit-jupiter]/[class:domain.DeckTest]/[method:testInsertCard_atExactCapacity_shouldSucceed()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testGetRandNotNull()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testGetCurPlayerNumOfTurns_nonZero()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testGetPlayerNumOfCards()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testGetAttacked_defaultShouldBeFalse()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testGetCurNumOfAlivePlayers_correctCount()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testGetCurNumOfAlivePlayers_allDead()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testSetCurrentPlayerTurn_throwsException_whenIndexEqualsNumberOfPlayers()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testReversePlayerList_updatesCurrentPlayerIndexAndTurn()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testIsValidCardIndex_indexEqualsHandSize_shouldReturnFalse()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySkipCard_indexTooLarge_shouldThrowException()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayReverseCard_invalidPlayerIndexLow_throwsException()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayAttackSetCurrentPlayerTurnNegative_shouldThrow()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayXRayCard_invalidPlayerIndexLow_throwsException()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySkipCard_invalidNegativeIndex_shouldThrowException()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayXRayCard_negativeIndex_shouldThrowException()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testCheckIfPlayerDead_returnsTrueWhenDead()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testCheckIfPlayerDead_returnsFalseWhenAlive()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testStartAttackPhase_whenCurrentPlayerDead_shouldIncrementTurn()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayXRayCard_indexTooLarge_shouldThrowException()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testStartAttackPhase_withNumberOfAttacksAndAlivePlayers()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySkipCard_playerIndexNegative_throwsException()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayReverseCard_invalidPlayerIndexHigh_throwsException()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayExplodingKitten_invalidPlayerIndex(int)]/[test-template-invocation:#2] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySkipCard_playerIndexTooLarge_throwsException()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySkipCard_validCase_shouldEndTurnAndRemoveCard()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayXRayCard_invalidPlayerIndexHigh_throwsException()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_invalidPlayerIndex_throwsException()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlaySuper_invalidPlayerIndex(int)]/[test-template-invocation:#1] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayReverseCard_invalidCardIndexLow_throwsException()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayAttackInvalidPlayerCount_shouldThrowException()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayDefuse_InvalidPlayerIndex(int)]/[test-template-invocation:#2] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_invalidNameChangedPlayerIndex(int)]/[test-template-invocation:#2] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayExplodingKitten_invalidPlayerIndex(int)]/[test-template-invocation:#1] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayXRayCard_invalidCardIndex_negativeIndex_throwsException()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayXRayCard_nextPlayerHasNoCards_returnsNull()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayDefuse_InvalidPlayerIndex(int)]/[test-template-invocation:#1] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySkipCard_multipleSkipCards_shouldRemoveCorrectIndex()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_invalidPlayerIndex(int)]/[test-template-invocation:#2] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySkipCard_nextPlayerDead_shouldSkipToAlive()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayAttackSkipsMiddleDeadPlayer()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySeeTheFuture_deckEmpty_returnsEmptyList()] (2 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayReverseCard_invalidCardIndexHigh_throwsException()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayExplodingKitten_hasDefuseNotDead()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayAttackTransferUpdatesTurnsCorrectly()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlaySuper_invalidPlayerIndex(int)]/[test-template-invocation:#2] (2 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayAttackDouble_addsUpToFourAttacks()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayAttackWrapAroundGoesToZero()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNope_invalidPlayerIndex(int)]/[test-template-invocation:#1] (2 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_invalidNameChangedPlayerIndex(int)]/[test-template-invocation:#1] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayXRayCard_validCase_returnsFirstCard()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_targetIndexOutOfBounds_throwsException()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_invalidPlayerIndex(int)]/[test-template-invocation:#1] (2 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testSetTurnToTargetedIndexIfAttackOccurred_callsIncrementIfTargetDead()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNope_invalidPlayerIndex(int)]/[test-template-invocation:#2] (3 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayAttackCardWithTwoPlayers()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySuper_noSuperInHand()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testResetNopeStack_clearsTheNopeList()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayXRayCard_invalidCardIndex_exceedsHandSize_throwsException()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_invalidNameLength(java.lang.String)]/[test-template-invocation:#3] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayXRayCard_nextPlayerDead_shouldRevealNextAlivePlayerCard()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayAttackWhenAllOthersDead_shouldStillWork()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_invalidCardIndex_throwsException()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_removesCardsInCorrectOrder_andReturnsStolenCard()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_invalidNameLength(java.lang.String)]/[test-template-invocation:#1] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_invalidNameLength(java.lang.String)]/[test-template-invocation:#4] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlaySuper_invalidCardIndex(int)]/[test-template-invocation:#2] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_cardIndexTooLarge_throwsException()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlaySuper_invalidCardIndex(int)]/[test-template-invocation:#1] (2 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayNameChange_nameChangedPlayerNotAlive()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayExplodingKitten_noDefuseAndDead()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayNameChange_invalidStringWithSpace()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_invalidNameCharacters(java.lang.String)]/[test-template-invocation:#2] (2 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySuper_cardIndexAtUpperBound_shouldThrow()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_validNameChangeThemselvesNames(int, int, java.lang.String)]/[test-template-invocation:#1] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlaySuper_validCardTypes(int, domain.CardType)]/[test-template-invocation:#7] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySuper_cardIndexAtZero_shouldSucceed()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlaySuper_validCardTypes(int, domain.CardType)]/[test-template-invocation:#6] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayAttackCardTargetsNextPlayer_whenCurrentIsZero()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_validNameChangeThemselvesNames(int, int, java.lang.String)]/[test-template-invocation:#3] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_validNameChangeOtherName(int, int, java.lang.String)]/[test-template-invocation:#3] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_invalidNameLength(java.lang.String)]/[test-template-invocation:#2] (2 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_invalidNameCharacters(java.lang.String)]/[test-template-invocation:#1] (2 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlaySuper_validCardTypes(int, domain.CardType)]/[test-template-invocation:#4] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayXRayCard_notAnXRayCard_throwsException()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlaySuper_validCardTypes(int, domain.CardType)]/[test-template-invocation:#3] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayNope_nopeStackOdd_returnsFalse()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlaySuper_validCardTypes(int, domain.CardType)]/[test-template-invocation:#2] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayNope_noNopeInHand()] (4 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlaySuper_validCardTypes(int, domain.CardType)]/[test-template-invocation:#5] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySuper_cardIndexAtUpperBoundMinusOne_shouldSucceed()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_validNameChangeThemselvesNames(int, int, java.lang.String)]/[test-template-invocation:#2] (3 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlaySuper_validCardTypes(int, domain.CardType)]/[test-template-invocation:#1] (2 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlaySkipCard_notASkipCard_throwsException()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayNope_nopeStackEven_returnsTrue()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayReverseCard_notAReverseCard_throwsException()] (2 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayDefuse_InvalidInsertIndex(int)]/[test-template-invocation:#1] (4 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_sameTypeButNotCat_throwsException()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_index1Greater_removesInOrder_withMockRandom()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_index1Less_removesInOrder_withMockRandom()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_targetHasNoCards_throwsException()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayXRayCard_onlySelfAlive_throwsException()] (3 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayReverseCard_twoPlayers_reversesNotHappen()] (2 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_differentCatTypes_throwsException()] (3 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayReverseCard_threePlayers_reversesPlayerArray()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayReverseCard_twice_flipsArrayBack()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_stolenCardAddedToCurrentHand()] (0 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_targetPlayerDead_throwsException()] (4 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_catCardsRemovedFromCurrentHand()] (1 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_sameIndex_shouldThrowNoCatPairException()] (5 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_validNameChangeOtherName(int, int, java.lang.String)]/[test-template-invocation:#2] (13 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[test-template:testPlayNameChange_validNameChangeOtherName(int, int, java.lang.String)]/[test-template-invocation:#1] (30 ms)</li><li>domain.GameTest.[engine:junit-jupiter]/[class:domain.GameTest]/[method:testPlayCatCard_validPair_stealsCard()] (25 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.0
+
+</body>
+</html>

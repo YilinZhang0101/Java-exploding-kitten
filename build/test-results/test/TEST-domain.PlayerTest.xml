@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="domain.PlayerTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2025-06-17T11:05:16" hostname="dhcp-10-105-250-188.wireless.northwestern.private" time="0.015">
+  <properties/>
+  <testcase name="testGetHand_returnsCopyNotReference()" classname="domain.PlayerTest" time="0.0"/>
+  <testcase name="testGetPlayerID_andName_shouldReturnCorrectValues()" classname="domain.PlayerTest" time="0.003"/>
+  <testcase name="testGetCardAt_shouldThrow_whenOutOfBounds()" classname="domain.PlayerTest" time="0.002"/>
+  <testcase name="testRemoveCardFromHandAtIndex_validAndInvalid()" classname="domain.PlayerTest" time="0.001"/>
+  <testcase name="testSetPlayerName_shouldUpdateNameCorrectly()" classname="domain.PlayerTest" time="0.0"/>
+  <testcase name="testAddDefuse_withValidCard_shouldSucceed()" classname="domain.PlayerTest" time="0.0"/>
+  <testcase name="testAddDefuse_withNonDefuseCard_shouldThrow()" classname="domain.PlayerTest" time="0.001"/>
+  <testcase name="testGetIndexOfCard_shouldReturnOrThrow()" classname="domain.PlayerTest" time="0.001"/>
+  <testcase name="testHasCard_shouldReturnFalseWhenCardIsNotPresent()" classname="domain.PlayerTest" time="0.001"/>
+  <testcase name="testCheckNumberOfCardsInHand_countsCorrectly()" classname="domain.PlayerTest" time="0.0"/>
+  <testcase name="testGetCardAt_shouldReturnCard_whenIndexValid()" classname="domain.PlayerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

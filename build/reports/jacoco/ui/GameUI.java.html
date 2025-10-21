@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GameUI.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">course-project</a> &gt; <a href="index.source.html" class="el_package">ui</a> &gt; <span class="el_source">GameUI.java</span></div><h1>GameUI.java</h1><pre class="source lang-java linenums">package ui;
+import domain.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.text.MessageFormat;
+import java.util.ResourceBundle;
+import java.util.Scanner;
+import java.nio.charset.StandardCharsets;
+
+
+public class GameUI {
+	private final Game game;
+	private final ResourceBundle messages;
+	private final Scanner scanner;
+
+<span class="fc" id="L16">	public GameUI(Game game, ResourceBundle messages) {</span>
+<span class="fc" id="L17">		this.game = new Game(game);</span>
+<span class="fc" id="L18">		this.messages = ResourceBundle.getBundle(messages.</span>
+<span class="fc" id="L19">				getBaseBundleName(), messages.getLocale());</span>
+<span class="fc" id="L20">		this.scanner = new Scanner(System.in, StandardCharsets.UTF_8);</span>
+<span class="fc" id="L21">	}</span>
+
+	public void startGame() {
+<span class="nc bnc" id="L24" title="All 2 branches missed.">		while (game.getCurNumOfAlivePlayers() &gt; 1) {</span>
+<span class="nc" id="L25">			int currentPlayerIdx = game.getPlayerTurn();</span>
+<span class="nc" id="L26">			Player currentPlayer = game.getPlayerAtIndex(currentPlayerIdx);</span>
+
+<span class="nc bnc" id="L28" title="All 2 branches missed.">			if (currentPlayer.getIsDead()) {</span>
+<span class="nc" id="L29">				game.incrementPlayerTurn();</span>
+<span class="nc" id="L30">				continue;</span>
+			}
+
+<span class="nc" id="L33">			System.out.println(&quot;\n&quot; +</span>
+<span class="nc" id="L34">					MessageFormat.format(messages.getString(&quot;turnBanner&quot;),</span>
+<span class="nc" id="L35">							currentPlayer.getPlayerName()));</span>
+
+<span class="nc bnc" id="L37" title="All 4 branches missed.">			if (game.getAttacked() &amp;&amp; game.getNumberOfAttacks() &gt; 0) {</span>
+<span class="nc" id="L38">				boolean playedAttack = false;</span>
+				// Attack phase: player must play numberOfAttacks turns,
+				// or play Attack card to pass
+<span class="nc bnc" id="L41" title="All 2 branches missed.">				while (game.getNumberOfAttacks() &gt; 0</span>
+<span class="nc bnc" id="L42" title="All 2 branches missed.">						&amp;&amp; !currentPlayer.getIsDead()) {</span>
+<span class="nc" id="L43">					boolean endTurnNoDraw = false;</span>
+<span class="nc" id="L44">					showHand(currentPlayer);</span>
+<span class="nc" id="L45">					System.out.println(messages.getString(&quot;enterCardIndex&quot;));</span>
+<span class="nc" id="L46">					int cardIdx = getIntInput(&quot;&quot;) - 1;</span>
+<span class="nc bnc" id="L47" title="All 2 branches missed.">					if (cardIdx == -1) {</span>
+<span class="nc bnc" id="L48" title="All 2 branches missed.">						if (game.getNumberOfAttacks() == 0) {</span>
+<span class="nc" id="L49">							break;</span>
+						} else {
+<span class="nc" id="L51">							System.out.println(</span>
+<span class="nc" id="L52">								messages.getString(</span>
+										&quot;mustFinishAttacks&quot;
+								));
+<span class="nc" id="L55">							continue;</span>
+						}
+					}
+<span class="nc bnc" id="L58" title="All 2 branches missed.">					if (cardIdx &lt; 0</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">							|| cardIdx &gt;= currentPlayer.getHandSize()) {</span>
+<span class="nc" id="L60">						System.out.println(</span>
+<span class="nc" id="L61">							messages.getString(&quot;invalidCardIndex&quot;));</span>
+<span class="nc" id="L62">						continue;</span>
+					}
+<span class="nc" id="L64">					CardType cardType = currentPlayer</span>
+<span class="nc" id="L65">							.getCardAt(cardIdx).getCardType();</span>
+<span class="nc bnc" id="L66" title="All 2 branches missed.">					if (cardType == CardType.ATTACK) {</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">						boolean wasNoped = !resolveNope(currentPlayerIdx);</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">						if (wasNoped) {</span>
+<span class="nc" id="L69">							currentPlayer</span>
+<span class="nc" id="L70">								.removeCardFromHandAtIndex(cardIdx);</span>
+<span class="nc" id="L71">							System.out.println(</span>
+<span class="nc" id="L72">								messages.getString(&quot;actionNoped&quot;));</span>
+<span class="nc" id="L73">							continue;</span>
+						} else {
+							// Attack was successful
+<span class="nc" id="L76">							playCardMenu(currentPlayerIdx,</span>
+									cardIdx, cardType);
+<span class="nc" id="L78">							playedAttack = true;</span>
+<span class="nc" id="L79">							game</span>
+<span class="nc" id="L80">							.setTurnToTargetedIndexIfAttackOccurred();</span>
+<span class="nc" id="L81">							break;</span>
+						}
+					} else {
+<span class="nc" id="L84">						playCardMenu(currentPlayerIdx, cardIdx, cardType);</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">						if (currentPlayer.getIsDead()) break;</span>
+						// After playing a card,
+						// draw a card for this attack turn
+<span class="nc" id="L88">						boolean exploded = drawCardPhase(currentPlayerIdx);</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">						if (exploded) {</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">							if (game.getCurNumOfAlivePlayers() == 1) {</span>
+<span class="nc" id="L91">								announceWinner();</span>
+<span class="nc" id="L92">								return;</span>
+							}
+							continue;
+						}
+						// Reduce attack turns
+<span class="nc" id="L97">						handleAttackTurnReduction();</span>
+					}
+<span class="nc" id="L99">				}</span>
+<span class="nc bnc" id="L100" title="All 4 branches missed.">				if (!playedAttack &amp;&amp; !currentPlayer.getIsDead()) {</span>
+<span class="nc bnc" id="L101" title="All 2 branches missed.">					if (game.getNumberOfAttacks() == 0) {</span>
+<span class="nc" id="L102">						game.incrementPlayerTurn();</span>
+					}
+				}
+				continue;
+			} else {
+				// Normal turn
+<span class="nc" id="L108">				boolean endTurnNoDraw = false;</span>
+<span class="nc" id="L109">				boolean playerWantsToEnd = false;</span>
+<span class="nc bnc" id="L110" title="All 2 branches missed.">				while (!playerWantsToEnd) {</span>
+<span class="nc" id="L111">					showHand(currentPlayer);</span>
+<span class="nc" id="L112">					System.out.println(messages.getString(&quot;enterCardIndex&quot;));</span>
+<span class="nc" id="L113">					int cardIdx = getIntInput(&quot;&quot;) - 1;</span>
+<span class="nc bnc" id="L114" title="All 2 branches missed.">					if (cardIdx == -1) { // user entered 0</span>
+<span class="nc" id="L115">						playerWantsToEnd = true;</span>
+<span class="nc" id="L116">						break;</span>
+					}
+<span class="nc bnc" id="L118" title="All 4 branches missed.">					if (cardIdx &lt; 0 || cardIdx &gt;= currentPlayer.getHandSize()) {</span>
+<span class="nc" id="L119">						System.out.println(</span>
+<span class="nc" id="L120">							messages.getString(&quot;invalidCardIndex&quot;));</span>
+<span class="nc" id="L121">						continue;</span>
+					}
+<span class="nc" id="L123">					CardType cardType = currentPlayer</span>
+<span class="nc" id="L124">							.getCardAt(cardIdx).getCardType();</span>
+					
+					// Handle Skip and Attack cards
+<span class="nc bnc" id="L127" title="All 4 branches missed.">					if (cardType == CardType.SKIP</span>
+							|| cardType == CardType.ATTACK) {
+<span class="nc" id="L129">						boolean wasNoped</span>
+<span class="nc bnc" id="L130" title="All 2 branches missed.">								= !resolveNope(currentPlayerIdx);</span>
+<span class="nc bnc" id="L131" title="All 2 branches missed.">						if (wasNoped) {</span>
+<span class="nc" id="L132">							currentPlayer</span>
+<span class="nc" id="L133">								.removeCardFromHandAtIndex(cardIdx);</span>
+<span class="nc" id="L134">							System.out.println(</span>
+<span class="nc" id="L135">								messages.getString(&quot;actionNoped&quot;));</span>
+<span class="nc" id="L136">							String another = getStringInput(</span>
+<span class="nc" id="L137">								messages.getString(</span>
+										&quot;playAnotherCard&quot;));
+<span class="nc" id="L139">							if (!another.trim()</span>
+<span class="nc bnc" id="L140" title="All 2 branches missed.">									.equalsIgnoreCase(&quot;y&quot;)) {</span>
+<span class="nc" id="L141">								playerWantsToEnd = true;</span>
+							}
+							continue;
+						} else {
+							// Card was successful
+<span class="nc" id="L146">							playCardMenu(currentPlayerIdx,</span>
+								cardIdx, cardType);
+<span class="nc bnc" id="L148" title="All 2 branches missed.">							if (cardType == CardType.ATTACK) {</span>
+<span class="nc" id="L149">								game</span>
+<span class="nc" id="L150">							.setTurnToTargetedIndexIfAttackOccurred();</span>
+							} else { // Skip
+<span class="nc" id="L152">								game.incrementPlayerTurn();</span>
+							}
+<span class="nc" id="L154">							endTurnNoDraw = true;</span>
+<span class="nc" id="L155">							break;</span>
+						}
+					} else {
+						// Handle all other cards normally
+<span class="nc" id="L159">						playCardMenu(currentPlayerIdx, cardIdx, cardType);</span>
+<span class="nc bnc" id="L160" title="All 2 branches missed.">						if (currentPlayer.getIsDead()) {</span>
+<span class="nc" id="L161">							endTurnNoDraw = true;</span>
+<span class="nc" id="L162">							break;</span>
+						}
+<span class="nc" id="L164">						String another = getStringInput(</span>
+<span class="nc" id="L165">							messages.getString(&quot;playAnotherCard&quot;));</span>
+<span class="nc" id="L166">						if (!another.trim()</span>
+<span class="nc bnc" id="L167" title="All 2 branches missed.">								.equalsIgnoreCase(&quot;y&quot;)) {</span>
+<span class="nc" id="L168">							playerWantsToEnd = true;</span>
+						}
+					}
+<span class="nc" id="L171">				}</span>
+				// If turn not ended by Attack/Skip, draw a card
+<span class="nc bnc" id="L173" title="All 4 branches missed.">				if (!endTurnNoDraw &amp;&amp; !currentPlayer.getIsDead()) {</span>
+<span class="nc" id="L174">					boolean exploded = drawCardPhase(currentPlayerIdx);</span>
+<span class="nc bnc" id="L175" title="All 2 branches missed.">					if (exploded) {</span>
+<span class="nc bnc" id="L176" title="All 2 branches missed.">						if (game.getCurNumOfAlivePlayers() == 1) {</span>
+<span class="nc" id="L177">							announceWinner();</span>
+<span class="nc" id="L178">							return;</span>
+						}
+						continue;
+					}
+				}
+<span class="nc bnc" id="L183" title="All 4 branches missed.">				if (!currentPlayer.getIsDead() &amp;&amp; !endTurnNoDraw) {</span>
+<span class="nc" id="L184">					game.incrementPlayerTurn();</span>
+				}
+			}
+<span class="nc" id="L187">		}</span>
+<span class="nc" id="L188">		announceWinner();</span>
+<span class="nc" id="L189">	}</span>
+
+	private void showHand(Player player) {
+<span class="nc" id="L192">		System.out.println(messages.getString(&quot;yourHand&quot;));</span>
+<span class="nc" id="L193">		List&lt;Card&gt; hand = player.getHand();</span>
+<span class="nc bnc" id="L194" title="All 2 branches missed.">		for (int i = 0; i &lt; hand.size(); i++) {</span>
+<span class="nc" id="L195">			System.out.println((i + 1) + &quot;. &quot;</span>
+<span class="nc" id="L196">					+ getLocalizedCardType(hand.get(i).getCardType()));</span>
+		}
+<span class="nc" id="L198">	}</span>
+
+	private int getIntInput(String prompt) {
+		while (true) {
+<span class="nc" id="L202">			System.out.print(prompt);</span>
+			try {
+<span class="nc" id="L204">				String input = scanner.nextLine().trim();</span>
+<span class="nc bnc" id="L205" title="All 2 branches missed.">				if (input.isEmpty()) {</span>
+<span class="nc" id="L206">					System.out.println(messages.getString(&quot;pleaseEnterNumber&quot;));</span>
+<span class="nc" id="L207">					continue;</span>
+				}
+<span class="nc" id="L209">				return Integer.parseInt(input);</span>
+<span class="nc" id="L210">			} catch (NumberFormatException e) {</span>
+<span class="nc" id="L211">				System.out.println(messages.getString(&quot;pleaseEnterNumber&quot;));</span>
+<span class="nc" id="L212">			}</span>
+		}
+	}
+
+	private String getStringInput(String prompt) {
+<span class="nc" id="L217">		System.out.print(prompt);</span>
+<span class="nc" id="L218">		return scanner.nextLine();</span>
+	}
+
+	private boolean resolveNope(int initiatorIdx) {
+<span class="nc" id="L222">		int nopeCount = 0;</span>
+<span class="nc" id="L223">		int numPlayers = game.getNumberOfPlayers();</span>
+
+		while (true) {
+<span class="nc" id="L226">			boolean nopePlayed = false;</span>
+<span class="nc" id="L227">			int startIdx = (initiatorIdx + 1) % numPlayers;</span>
+<span class="nc" id="L228">			int prompted = 0;</span>
+<span class="nc" id="L229">			int checked = 0;</span>
+<span class="nc bnc" id="L230" title="All 4 branches missed.">			while (prompted &lt; numPlayers - 1 &amp;&amp; checked &lt; numPlayers - 1) {</span>
+				// only check numPlayers-1 others
+<span class="nc" id="L232">				int playerIdx = (startIdx + checked) % numPlayers;</span>
+<span class="nc" id="L233">				checked++;</span>
+<span class="nc bnc" id="L234" title="All 2 branches missed.">				if (playerIdx == initiatorIdx) continue;</span>
+<span class="nc" id="L235">				Player p = game.getPlayerAtIndex(playerIdx);</span>
+<span class="nc bnc" id="L236" title="All 4 branches missed.">				if (!p.getIsDead() &amp;&amp; p.hasCard(CardType.NOPE)) {</span>
+<span class="nc" id="L237">					String ans = getStringInput(MessageFormat.format(</span>
+<span class="nc" id="L238">						messages.getString(&quot;hasNope&quot;),</span>
+<span class="nc" id="L239">						p.getPlayerName()));</span>
+<span class="nc bnc" id="L240" title="All 2 branches missed.">					if (ans.equalsIgnoreCase(&quot;y&quot;)) {</span>
+						try {
+<span class="nc" id="L242">							game.playNope(playerIdx);</span>
+<span class="nc" id="L243">							System.out.println(MessageFormat.format(</span>
+<span class="nc" id="L244">								messages.getString(&quot;playedNope&quot;),</span>
+<span class="nc" id="L245">								p.getPlayerName()));</span>
+<span class="nc" id="L246">							nopeCount++;</span>
+<span class="nc" id="L247">							nopePlayed = true;</span>
+<span class="nc" id="L248">							break;</span>
+<span class="nc" id="L249">						} catch (Exception e) {</span>
+<span class="nc" id="L250">							System.out.println(MessageFormat.format(</span>
+<span class="nc" id="L251">								messages.getString(&quot;error&quot;),</span>
+<span class="nc" id="L252">								e.getMessage()));</span>
+						}
+					}
+				}
+<span class="nc" id="L256">				prompted++;</span>
+<span class="nc" id="L257">			}</span>
+<span class="nc bnc" id="L258" title="All 2 branches missed.">			if (!nopePlayed) break;</span>
+<span class="nc" id="L259">		}</span>
+<span class="nc bnc" id="L260" title="All 2 branches missed.">		return nopeCount % 2 == 0;</span>
+	}
+
+	private void playCardMenu(int playerIdx, int cardIdx, CardType cardType) {
+<span class="nc" id="L264">		Player player = game.getPlayerAtIndex(playerIdx);</span>
+<span class="nc bnc" id="L265" title="All 4 branches missed.">		boolean canBeNoped = cardType != CardType.EXPLODING_KITTEN</span>
+				&amp;&amp; cardType != CardType.DEFUSE;
+<span class="nc bnc" id="L267" title="All 6 branches missed.">		if (canBeNoped &amp;&amp; cardType != CardType.SKIP &amp;&amp; cardType != CardType.ATTACK) { </span>
+			// Skip and Attack are handled separately in main loop
+<span class="nc bnc" id="L269" title="All 2 branches missed.">			if (!resolveNope(playerIdx)) {</span>
+<span class="nc" id="L270">				System.out.println(messages.getString(&quot;actionNoped&quot;));</span>
+<span class="nc" id="L271">				player.removeCardFromHandAtIndex(cardIdx);</span>
+<span class="nc" id="L272">				return;</span>
+			}
+		}
+<span class="nc" id="L275">		boolean validPlay = false;</span>
+<span class="nc bnc" id="L276" title="All 2 branches missed.">		while (!validPlay) {</span>
+			try {
+<span class="nc bnc" id="L278" title="All 10 branches missed.">				switch (cardType) {</span>
+					case ATTACK:
+<span class="nc" id="L280">						game.playAttackCard(cardIdx);</span>
+<span class="nc" id="L281">						System.out.println(</span>
+<span class="nc" id="L282">							messages.getString(&quot;playedAttack&quot;));</span>
+<span class="nc" id="L283">						validPlay = true;</span>
+<span class="nc" id="L284">						break;</span>
+					case SKIP:
+<span class="nc" id="L286">						game.playSkipCard(playerIdx, cardIdx);</span>
+<span class="nc" id="L287">						System.out.println(</span>
+<span class="nc" id="L288">							messages.getString(&quot;playedSkip&quot;));</span>
+<span class="nc" id="L289">						validPlay = true;</span>
+<span class="nc" id="L290">						break;</span>
+					case SHUFFLE:
+<span class="nc" id="L292">						game.playShuffle(1, playerIdx);</span>
+<span class="nc" id="L293">						System.out.println(</span>
+<span class="nc" id="L294">							messages.getString(&quot;playedShuffle&quot;));</span>
+<span class="nc" id="L295">						validPlay = true;</span>
+<span class="nc" id="L296">						break;</span>
+					case SEE_THE_FUTURE:
+<span class="nc" id="L298">						playSeeTheFuture(playerIdx);</span>
+<span class="nc" id="L299">						System.out.println(</span>
+<span class="nc" id="L300">							messages.getString(&quot;playedSeeFuture&quot;));</span>
+<span class="nc" id="L301">						validPlay = true;</span>
+<span class="nc" id="L302">						break;</span>
+					case REVERSE:
+<span class="nc" id="L304">						game.playReverseCard(playerIdx, cardIdx);</span>
+<span class="nc" id="L305">						System.out.println(</span>
+<span class="nc" id="L306">							messages.getString(&quot;playedReverse&quot;));</span>
+<span class="nc" id="L307">						validPlay = true;</span>
+<span class="nc" id="L308">						break;</span>
+					case X_RAY:
+<span class="nc" id="L310">						playXRay(playerIdx, cardIdx);</span>
+<span class="nc" id="L311">						System.out.println(</span>
+<span class="nc" id="L312">							messages.getString(&quot;playedXRay&quot;));</span>
+<span class="nc" id="L313">						validPlay = true;</span>
+<span class="nc" id="L314">						break;</span>
+					case NAME_CAT:
+<span class="nc" id="L316">						playNameCat(playerIdx, cardIdx);</span>
+<span class="nc" id="L317">						System.out.println(</span>
+<span class="nc" id="L318">							messages.getString(&quot;playedNameCat&quot;));</span>
+<span class="nc" id="L319">						validPlay = true;</span>
+<span class="nc" id="L320">						break;</span>
+					case SUPER:
+<span class="nc" id="L322">						playSuper(playerIdx, cardIdx);</span>
+<span class="nc" id="L323">						System.out.println(</span>
+<span class="nc" id="L324">							messages.getString(&quot;playedSuper&quot;));</span>
+<span class="nc" id="L325">						validPlay = true;</span>
+<span class="nc" id="L326">						break;</span>
+					case CAT_ONE: case CAT_TWO: case CAT_THREE: case CAT_FOUR:
+<span class="nc" id="L328">						playCatCombo(playerIdx, cardIdx, cardType);</span>
+<span class="nc" id="L329">						validPlay = true;</span>
+<span class="nc" id="L330">						break;</span>
+					default:
+<span class="nc" id="L332">						System.out.println(</span>
+<span class="nc" id="L333">							messages.getString(&quot;cannotPlayDirectly&quot;));</span>
+<span class="nc" id="L334">						validPlay = true;</span>
+				}
+<span class="nc" id="L336">			} catch (Exception e) {</span>
+<span class="nc" id="L337">				System.out.println(e.getMessage());</span>
+				// validPlay remains false, so the user can retry
+<span class="nc" id="L339">			}</span>
+		}
+		
+<span class="nc" id="L342">		handleAttackTurnReduction();</span>
+<span class="nc" id="L343">	}</span>
+
+	private void playXRay(int playerIdx, int cardIdx) {
+<span class="nc" id="L346">		Card revealed = game.playXRayCard(playerIdx, cardIdx);</span>
+<span class="nc bnc" id="L347" title="All 2 branches missed.">		if (revealed != null) {</span>
+<span class="nc" id="L348">			System.out.println(MessageFormat.format(</span>
+<span class="nc" id="L349">					messages.getString(&quot;revealedCard&quot;),</span>
+<span class="nc" id="L350">				getLocalizedCardType(revealed.getCardType())));</span>
+		} else {
+<span class="nc" id="L352">			System.out.println(messages.getString(&quot;targetNoCards&quot;));</span>
+		}
+<span class="nc" id="L354">	}</span>
+
+	private void playSuper(int playerIdx, int cardIdx) {
+<span class="nc" id="L357">		System.out.println(</span>
+<span class="nc" id="L358">				messages.getString(&quot;chooseFunctionCard&quot;));</span>
+<span class="nc" id="L359">		CardType[] options = {</span>
+			CardType.SHUFFLE, CardType.ATTACK, CardType.SKIP,
+			CardType.SEE_THE_FUTURE, CardType.X_RAY,
+				CardType.REVERSE, CardType.NAME_CAT
+		};
+<span class="nc bnc" id="L364" title="All 2 branches missed.">		for (int i = 0; i &lt; options.length; i++) {</span>
+<span class="nc" id="L365">			System.out.println((i + 1) + &quot;. &quot;</span>
+<span class="nc" id="L366">					+ getLocalizedCardType(options[i]));</span>
+		}
+<span class="nc" id="L368">		int choice = getIntInput(&quot;Your choice: &quot;) - 1;</span>
+<span class="nc bnc" id="L369" title="All 4 branches missed.">		if (choice &lt; 0 || choice &gt;= options.length) {</span>
+<span class="nc" id="L370">			System.out.println(messages.getString(&quot;invalidChoice&quot;));</span>
+<span class="nc" id="L371">			return;</span>
+		}
+		
+		CardType mimickedType;
+		try {
+<span class="nc" id="L376">			mimickedType = game.playSuper(playerIdx, choice);</span>
+<span class="nc" id="L377">		} catch (Exception e) {</span>
+<span class="nc" id="L378">			System.out.println(MessageFormat.format(</span>
+<span class="nc" id="L379">				messages.getString(&quot;superCardFailed&quot;), e.getMessage()));</span>
+<span class="nc" id="L380">			return;</span>
+<span class="nc" id="L381">		}</span>
+<span class="nc" id="L382">		Player player = game.getPlayerAtIndex(playerIdx);</span>
+		try {
+<span class="nc bnc" id="L384" title="All 8 branches missed.">			switch (mimickedType) {</span>
+				case SHUFFLE:
+<span class="nc" id="L386">					player.addCardToHand(new Card(CardType.SHUFFLE));</span>
+<span class="nc" id="L387">					int shuffleIdx = player.getHandSize() - 1;</span>
+<span class="nc" id="L388">					game.playShuffle(shuffleIdx, playerIdx);</span>
+<span class="nc" id="L389">					System.out.println(</span>
+<span class="nc" id="L390">						messages.getString(&quot;superMimicsShuffle&quot;));</span>
+<span class="nc" id="L391">					break;</span>
+				case ATTACK:
+<span class="nc" id="L393">					player.addCardToHand(new Card(CardType.ATTACK));</span>
+<span class="nc" id="L394">					game.playAttackCard(player.getHandSize() - 1);</span>
+<span class="nc" id="L395">					System.out.println(</span>
+<span class="nc" id="L396">						messages.getString(&quot;superMimicsAttack&quot;));</span>
+<span class="nc" id="L397">					break;</span>
+				case SKIP:
+<span class="nc" id="L399">					player.addCardToHand(new Card(CardType.SKIP));</span>
+<span class="nc" id="L400">					game.playSkipCard(playerIdx, player.getHandSize() - 1);</span>
+<span class="nc" id="L401">					System.out.println(messages.getString(&quot;superMimicsSkip&quot;));</span>
+<span class="nc" id="L402">					break;</span>
+				case SEE_THE_FUTURE:
+<span class="nc" id="L404">					player.addCardToHand(new Card(CardType.SEE_THE_FUTURE));</span>
+<span class="nc" id="L405">					int seeIdx = player.getHandSize() - 1;</span>
+<span class="nc" id="L406">					playSeeTheFuture(playerIdx);</span>
+<span class="nc" id="L407">					System.out.println(</span>
+<span class="nc" id="L408">						messages.getString(&quot;superMimicsSeeTheFuture&quot;));</span>
+<span class="nc" id="L409">					break;</span>
+				case X_RAY:
+<span class="nc" id="L411">					player.addCardToHand(new Card(CardType.X_RAY));</span>
+<span class="nc" id="L412">					playXRay(playerIdx, player.getHandSize() - 1);</span>
+<span class="nc" id="L413">					System.out.println(</span>
+<span class="nc" id="L414">						messages.getString(&quot;superMimicsXRay&quot;));</span>
+<span class="nc" id="L415">					break;</span>
+				case REVERSE:
+<span class="nc" id="L417">					player.addCardToHand(new Card(CardType.REVERSE));</span>
+<span class="nc" id="L418">					game.playReverseCard(playerIdx, player.getHandSize() - 1);</span>
+<span class="nc" id="L419">					System.out.println(</span>
+<span class="nc" id="L420">						messages.getString(&quot;superMimicsReverse&quot;));</span>
+<span class="nc" id="L421">					break;</span>
+				case NAME_CAT:
+<span class="nc" id="L423">					player.addCardToHand(new Card(CardType.NAME_CAT));</span>
+<span class="nc" id="L424">					playNameCat(playerIdx, player.getHandSize() - 1);</span>
+<span class="nc" id="L425">					System.out.println(</span>
+<span class="nc" id="L426">						messages.getString(&quot;superMimicsNameCat&quot;));</span>
+<span class="nc" id="L427">					break;</span>
+				default:
+<span class="nc" id="L429">					System.out.println(messages.getString(&quot;superCannotMimic&quot;));</span>
+			}
+<span class="nc" id="L431">		} catch (Exception e) {</span>
+<span class="nc" id="L432">			int lastIdx = player.getHandSize() - 1;</span>
+<span class="nc bnc" id="L433" title="All 2 branches missed.">			if (lastIdx &gt;= 0</span>
+<span class="nc bnc" id="L434" title="All 2 branches missed.">				&amp;&amp; player.getCardAt(lastIdx).getCardType() == mimickedType) {</span>
+<span class="nc" id="L435">				player.removeCardFromHandAtIndex(lastIdx);</span>
+			}
+<span class="nc" id="L437">			System.out.println(MessageFormat.format(</span>
+<span class="nc" id="L438">					messages.getString(&quot;superMimicFailed&quot;), e.getMessage()));</span>
+<span class="nc" id="L439">		}</span>
+<span class="nc" id="L440">	}</span>
+
+	private void playNameCat(int playerIdx, int cardIdx) {
+		// Show all alive players
+<span class="nc" id="L444">		System.out.println(messages.getString(&quot;choosePlayerToRename&quot;));</span>
+<span class="nc bnc" id="L445" title="All 2 branches missed.">		for (int i = 0; i &lt; game.getNumberOfPlayers(); i++) {</span>
+<span class="nc" id="L446">			Player p = game.getPlayerAtIndex(i);</span>
+<span class="nc bnc" id="L447" title="All 2 branches missed.">			if (!p.getIsDead()) {</span>
+<span class="nc" id="L448">				System.out.println((i + 1) + &quot;. &quot; + p.getPlayerName());</span>
+			}
+		}
+<span class="nc" id="L451">		int chosenIdx = getIntInput(</span>
+<span class="nc" id="L452">				messages.getString(&quot;enterPlayerNumberToRename&quot;)) - 1;</span>
+<span class="nc bnc" id="L453" title="All 4 branches missed.">		if (chosenIdx &lt; 0 || chosenIdx &gt;= game.getNumberOfPlayers()</span>
+<span class="nc bnc" id="L454" title="All 2 branches missed.">				|| game.getPlayerAtIndex(chosenIdx).getIsDead()) {</span>
+<span class="nc" id="L455">			System.out.println(&quot;Invalid player selection.&quot;);</span>
+<span class="nc" id="L456">			return;</span>
+		}
+<span class="nc" id="L458">		String newName = getStringInput(</span>
+<span class="nc" id="L459">				messages.getString(&quot;enterNewNameForPlayer&quot;));</span>
+<span class="nc" id="L460">		game.playNameChange(playerIdx, chosenIdx, newName);</span>
+<span class="nc" id="L461">		System.out.println(MessageFormat.format(</span>
+<span class="nc" id="L462">				messages.getString(&quot;changedName&quot;),</span>
+<span class="nc" id="L463">			chosenIdx + 1, newName));</span>
+<span class="nc" id="L464">		game.getPlayerAtIndex(playerIdx).removeCardFromHandAtIndex(cardIdx);</span>
+<span class="nc" id="L465">	}</span>
+
+	private void playCatCombo(int playerIdx, int cardIdx, CardType catType) {
+<span class="nc" id="L468">		Player player = game.getPlayerAtIndex(playerIdx);</span>
+		// Find another card of the same type
+<span class="nc" id="L470">		int secondIdx = -1;</span>
+<span class="nc bnc" id="L471" title="All 2 branches missed.">		for (int i = 0; i &lt; player.getHandSize(); i++) {</span>
+<span class="nc bnc" id="L472" title="All 4 branches missed.">			if (i != cardIdx &amp;&amp; player.getCardAt(i).getCardType() == catType) {</span>
+<span class="nc" id="L473">				secondIdx = i;</span>
+<span class="nc" id="L474">				break;</span>
+			}
+		}
+<span class="nc bnc" id="L477" title="All 2 branches missed.">		if (secondIdx == -1) {</span>
+<span class="nc" id="L478">			System.out.println(messages.getString(&quot;needTwoCats&quot;));</span>
+<span class="nc" id="L479">			return;</span>
+		}
+		
+		// Show available players to steal from
+<span class="nc" id="L483">		System.out.println(&quot;\n&quot; + messages.getString(&quot;availablePlayersToSteal&quot;));</span>
+<span class="nc bnc" id="L484" title="All 2 branches missed.">		for (int i = 0; i &lt; game.getNumberOfPlayers(); i++) {</span>
+<span class="nc" id="L485">			Player p = game.getPlayerAtIndex(i);</span>
+<span class="nc bnc" id="L486" title="All 6 branches missed.">			if (!p.getIsDead() &amp;&amp; i != playerIdx &amp;&amp; p.getHandSize() &gt; 0) {</span>
+<span class="nc" id="L487">				System.out.println(MessageFormat.format(</span>
+<span class="nc" id="L488">						messages.getString(&quot;playerCardCount&quot;),</span>
+<span class="nc" id="L489">						i + 1,</span>
+<span class="nc" id="L490">						p.getPlayerName(),</span>
+<span class="nc" id="L491">						p.getHandSize()</span>
+				));
+			}
+		}
+		
+<span class="nc" id="L496">		int targetIdx = getIntInput(</span>
+<span class="nc" id="L497">				messages.getString(&quot;choosePlayerToSteal&quot;)) - 1;</span>
+		
+<span class="nc bnc" id="L499" title="All 6 branches missed.">		if (targetIdx &lt; 0 || targetIdx &gt;= game.getNumberOfPlayers()</span>
+				|| targetIdx == playerIdx) {
+<span class="nc" id="L501">			System.out.println(messages.getString(&quot;invalidTarget&quot;));</span>
+<span class="nc" id="L502">			return;</span>
+		}
+<span class="nc bnc" id="L504" title="All 2 branches missed.">		if (game.getPlayerAtIndex(targetIdx).getIsDead()</span>
+<span class="nc bnc" id="L505" title="All 2 branches missed.">				|| game.getPlayerAtIndex(targetIdx).getHandSize() == 0) {</span>
+<span class="nc" id="L506">			System.out.println(messages.getString(&quot;targetDeadOrNoCards&quot;));</span>
+<span class="nc" id="L507">			return;</span>
+		}
+<span class="nc" id="L509">		CardType stolenType = game.playCatCard(</span>
+				playerIdx, cardIdx, secondIdx, targetIdx);
+<span class="nc" id="L511">		System.out.println(MessageFormat.format(messages.getString(&quot;youStole&quot;),</span>
+<span class="nc" id="L512">			getLocalizedCardType(stolenType),</span>
+<span class="nc" id="L513">			game.getPlayerAtIndex(targetIdx).getPlayerName()));</span>
+<span class="nc" id="L514">	}</span>
+
+	private boolean drawCardPhase(int playerIdx) {
+<span class="nc" id="L517">		Card drawn = game.drawCard();</span>
+<span class="nc" id="L518">		System.out.println(MessageFormat.format</span>
+<span class="nc" id="L519">				(messages.getString(&quot;youDrew&quot;),</span>
+<span class="nc" id="L520">			getLocalizedCardType(drawn.getCardType())));</span>
+<span class="nc bnc" id="L521" title="All 2 branches missed.">		if (drawn.getCardType() == CardType.EXPLODING_KITTEN) {</span>
+<span class="nc" id="L522">			Player player = game.getPlayerAtIndex(playerIdx);</span>
+<span class="nc bnc" id="L523" title="All 2 branches missed.">			if (player.hasCard(CardType.DEFUSE)) {</span>
+<span class="nc" id="L524">				System.out.println(messages.getString(&quot;defusedKitten&quot;));</span>
+<span class="nc" id="L525">				int deckSize = game.getDeckSize();</span>
+<span class="nc" id="L526">				boolean validInput = false;</span>
+<span class="nc" id="L527">				int insertIdx = -1;</span>
+				
+<span class="nc bnc" id="L529" title="All 2 branches missed.">				while (!validInput) {</span>
+<span class="nc" id="L530">					System.out.println(MessageFormat.format(</span>
+<span class="nc" id="L531">							messages.getString(&quot;maxInsertIndex&quot;),</span>
+<span class="nc" id="L532">							deckSize));</span>
+<span class="nc" id="L533">					insertIdx = getIntInput(messages</span>
+<span class="nc" id="L534">							.getString(&quot;whereToPutKitten&quot;));</span>
+					
+<span class="nc bnc" id="L536" title="All 4 branches missed.">					if (insertIdx &gt;= 0 &amp;&amp; insertIdx &lt;= deckSize) {</span>
+<span class="nc" id="L537">						validInput = true;</span>
+					} else {
+<span class="nc" id="L539">						System.out.println(MessageFormat.format(</span>
+<span class="nc" id="L540">							messages.getString(&quot;invalidInsertIndex&quot;),</span>
+<span class="nc" id="L541">								deckSize));</span>
+					}
+				}
+				
+				// Insert Exploding Kitten back
+<span class="nc" id="L546">				game.playDefuse(insertIdx, playerIdx, drawn);</span>
+<span class="nc" id="L547">				return false; // Not dead</span>
+			} else {
+<span class="nc" id="L549">				System.out.println(messages.getString(&quot;exploded&quot;));</span>
+<span class="nc" id="L550">				player.setIsDead();</span>
+<span class="nc" id="L551">				return true; // Dead</span>
+			}
+		}
+<span class="nc" id="L554">		game.getPlayerAtIndex(playerIdx).addCardToHand(drawn);</span>
+<span class="nc" id="L555">		return false;</span>
+	}
+
+	private void announceWinner() {
+<span class="nc bnc" id="L559" title="All 2 branches missed.">		for (int i = 0; i &lt; game.getNumberOfPlayers(); i++) {</span>
+<span class="nc bnc" id="L560" title="All 2 branches missed.">			if (!game.getPlayerAtIndex(i).getIsDead()) {</span>
+<span class="nc" id="L561">				System.out.println(MessageFormat.format(</span>
+<span class="nc" id="L562">						messages.getString(&quot;winnerIs&quot;),</span>
+<span class="nc" id="L563">					game.getPlayerAtIndex(i).getPlayerName()));</span>
+<span class="nc" id="L564">				break;</span>
+			}
+		}
+<span class="nc" id="L567">	}</span>
+
+
+	public List&lt;CardType&gt; playSeeTheFuture(int playerIndex) {
+<span class="fc" id="L571">		final int MAX_CARDS_TO_SEE = 2;</span>
+
+<span class="fc" id="L573">		Player currentPlayer = game.getPlayerAtIndex(playerIndex);</span>
+
+<span class="fc" id="L575">		String seeFuturePrompt = messages.getString(&quot;decidedSeeFuture&quot;);</span>
+<span class="fc" id="L576">		String seeFutureCountMsg = messages.getString(&quot;futureCards&quot;);</span>
+
+<span class="fc" id="L578">		System.out.println(seeFuturePrompt);</span>
+
+<span class="fc" id="L580">		int totalCards = getSizeOfDeck();</span>
+<span class="fc" id="L581">		int revealCount = Math.min(MAX_CARDS_TO_SEE, totalCards);</span>
+
+<span class="fc" id="L583">		System.out.println(MessageFormat.format(seeFutureCountMsg, revealCount));</span>
+
+<span class="fc" id="L585">		List&lt;CardType&gt; revealedTypes = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L587" title="All 2 branches covered.">		for (int offset = 0; offset &lt; revealCount; offset++) {</span>
+<span class="fc" id="L588">			int indexFromTop = 0;</span>
+<span class="fc" id="L589">			Card cardToShow = game.getCardAtIndex(indexFromTop);</span>
+<span class="fc" id="L590">			CardType cardType = cardToShow.getCardType();</span>
+<span class="fc" id="L591">			revealedTypes.add(cardType);</span>
+<span class="fc" id="L592">			String cardTypeStr = getLocalizedCardType(cardToShow.getCardType());</span>
+<span class="fc" id="L593">			String cardInfo = MessageFormat.format(messages.</span>
+<span class="fc" id="L594">					getString(&quot;futureCard&quot;), cardTypeStr);</span>
+<span class="fc" id="L595">			System.out.println(cardInfo);</span>
+		}
+<span class="fc" id="L597">		int futureIdx = currentPlayer.getIndexOfCard(CardType.SEE_THE_FUTURE);</span>
+<span class="fc" id="L598">		currentPlayer.removeCardFromHandAtIndex(futureIdx);</span>
+<span class="fc" id="L599">		return revealedTypes;</span>
+	}
+
+	private int getSizeOfDeck() {
+<span class="fc" id="L603">		return game.getDeckSize();</span>
+	}
+
+	private String getLocalizedCardType(CardType cardType) {
+<span class="fc" id="L607">		return messages.getString(&quot;card.&quot; + cardType.name());</span>
+	}
+
+	public void handleAttackTurnReduction() {
+<span class="nc bnc" id="L611" title="All 4 branches missed.">		if (game.getAttacked() &amp;&amp; game.getNumberOfAttacks() &gt; 0) {</span>
+<span class="nc" id="L612">			game.setNumberOfAttacks(game.getNumberOfAttacks() - 1);</span>
+<span class="nc bnc" id="L613" title="All 2 branches missed.">			if (game.getNumberOfAttacks() == 0) {</span>
+<span class="nc" id="L614">				game.setAttacked(false);</span>
+			}
+		}
+<span class="nc" id="L617">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

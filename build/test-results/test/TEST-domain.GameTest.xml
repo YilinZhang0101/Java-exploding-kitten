@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="domain.GameTest" tests="125" skipped="0" failures="0" errors="0" timestamp="2025-06-17T11:05:15" hostname="dhcp-10-105-250-188.wireless.northwestern.private" time="0.782">
+  <properties/>
+  <testcase name="testPlayCatCard_validPair_stealsCard()" classname="domain.GameTest" time="0.087"/>
+  <testcase name="testPlayCatCard_index1Less_removesInOrder_withMockRandom()" classname="domain.GameTest" time="0.005"/>
+  <testcase name="testStartAttackPhase_whenCurrentPlayerDead_shouldIncrementTurn()" classname="domain.GameTest" time="0.014"/>
+  <testcase name="testPlayReverseCard_notAReverseCard_throwsException()" classname="domain.GameTest" time="0.004"/>
+  <testcase name="testPlayReverseCard_invalidCardIndexHigh_throwsException()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlayXRayCard_indexTooLarge_shouldThrowException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testGetCurNumOfAlivePlayers_allDead()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testGetRandNotNull()" classname="domain.GameTest" time="0.003"/>
+  <testcase name="testSetCurrentPlayerTurn_throwsException_whenIndexEqualsNumberOfPlayers()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayAttackDouble_addsUpToFourAttacks()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayCatCard_cardIndexTooLarge_throwsException()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlaySeeTheFuture_deckTwoCards_returnsTwoCardTypes()" classname="domain.GameTest" time="0.03"/>
+  <testcase name="testPlaySuper_cardIndexAtUpperBound_shouldThrow()" classname="domain.GameTest" time="0.003"/>
+  <testcase name="testPlayXRayCard_negativeIndex_shouldThrowException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayAttackWhenAllOthersDead_shouldStillWork()" classname="domain.GameTest" time="0.004"/>
+  <testcase name="[1] 1, 0, ABCabc012" classname="domain.GameTest" time="0.034"/>
+  <testcase name="[2] 0, 3, Player123" classname="domain.GameTest" time="0.002"/>
+  <testcase name="[3] 3, 1, NewName456" classname="domain.GameTest" time="0.003"/>
+  <testcase name="testPlayCatCard_removesCardsInCorrectOrder_andReturnsStolenCard()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testCheckIfPlayerDead_returnsFalseWhenAlive()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayShuffle_fourTimes_deckOrderChanged_byCardType()" classname="domain.GameTest" time="0.005"/>
+  <testcase name="[1] -1" classname="domain.GameTest" time="0.004"/>
+  <testcase name="[2] 7" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlaySkipCard_notASkipCard_throwsException()" classname="domain.GameTest" time="0.003"/>
+  <testcase name="testPlayCatCard_targetPlayerDead_throwsException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="[1] -1" classname="domain.GameTest" time="0.002"/>
+  <testcase name="[2] 7" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlayCatCard_targetIndexOutOfBounds_throwsException()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="[1] ABab01_2" classname="domain.GameTest" time="0.005"/>
+  <testcase name="[2] ABab01/!" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlaySeeTheFuture_deckEmpty_returnsEmptyList()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlayNope_nopeStackEven_returnsTrue()" classname="domain.GameTest" time="0.005"/>
+  <testcase name="testPlaySuper_noSuperInHand()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlayAttackInvalidPlayerCount_shouldThrowException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testIsValidCardIndex_indexEqualsHandSize_shouldReturnFalse()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="[1] 0, SHUFFLE" classname="domain.GameTest" time="0.001"/>
+  <testcase name="[2] 1, ATTACK" classname="domain.GameTest" time="0.001"/>
+  <testcase name="[3] 2, SKIP" classname="domain.GameTest" time="0.001"/>
+  <testcase name="[4] 3, SEE_THE_FUTURE" classname="domain.GameTest" time="0.001"/>
+  <testcase name="[5] 4, X_RAY" classname="domain.GameTest" time="0.001"/>
+  <testcase name="[6] 5, REVERSE" classname="domain.GameTest" time="0.004"/>
+  <testcase name="[7] 6, NAME_CAT" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlayReverseCard_twoPlayers_reversesNotHappen()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayAttackCard_withNonAttackCard_throwsException()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlayReverseCard_twice_flipsArrayBack()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayAttackCardTargetsNextPlayer_whenCurrentIsZero()" classname="domain.GameTest" time="0.003"/>
+  <testcase name="testPlayNope_noNopeInHand()" classname="domain.GameTest" time="0.003"/>
+  <testcase name="testPlayExplodingKitten_noDefuseAndDead()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayExplodingKitten_hasDefuseNotDead()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlaySkipCard_playerIndexTooLarge_throwsException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="[1] -1" classname="domain.GameTest" time="0.006"/>
+  <testcase name="[2] 4" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testReversePlayerList_updatesCurrentPlayerIndexAndTurn()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayCatCard_sameTypeButNotCat_throwsException()" classname="domain.GameTest" time="0.003"/>
+  <testcase name="[1] " classname="domain.GameTest" time="0.005"/>
+  <testcase name="[2] &#9;&#10;&#13;" classname="domain.GameTest" time="0.002"/>
+  <testcase name="[3] ABCDabcd0123" classname="domain.GameTest" time="0.001"/>
+  <testcase name="[4] null" classname="domain.GameTest" time="0.003"/>
+  <testcase name="testPlayCatCard_targetHasNoCards_throwsException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlaySkipCard_validCase_shouldEndTurnAndRemoveCard()" classname="domain.GameTest" time="0.0"/>
+  <testcase name="testCheckIfPlayerDead_returnsTrueWhenDead()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayXRayCard_invalidCardIndex_exceedsHandSize_throwsException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayReverseCard_threePlayers_reversesPlayerArray()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayAttackSetCurrentPlayerTurnNegative_shouldThrow()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlayCatCard_invalidPlayerIndex_throwsException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testGetPlayerNumOfCards()" classname="domain.GameTest" time="0.0"/>
+  <testcase name="testPlayCatCard_catCardsRemovedFromCurrentHand()" classname="domain.GameTest" time="0.005"/>
+  <testcase name="testPlayNameChange_nameChangedPlayerNotAlive()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlayShuffle_invalidPlayerIndex_throwsException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testGameShuffleDeck_shouldCallDeckShuffleDeck()" classname="domain.GameTest" time="0.0"/>
+  <testcase name="testPlayAttackCardWithTwoPlayers()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlaySkipCard_nextPlayerDead_shouldSkipToAlive()" classname="domain.GameTest" time="0.0"/>
+  <testcase name="testPlayXRayCard_invalidPlayerIndexLow_throwsException()" classname="domain.GameTest" time="0.0"/>
+  <testcase name="testPlayDefuse_playerZeroInsertZero()" classname="domain.GameTest" time="0.0"/>
+  <testcase name="testPlayXRayCard_invalidPlayerIndexHigh_throwsException()" classname="domain.GameTest" time="0.004"/>
+  <testcase name="testPlayReverseCard_invalidCardIndexLow_throwsException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testGetCurNumOfAlivePlayers_correctCount()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayCatCard_invalidCardIndex_throwsException()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlayReverseCard_invalidPlayerIndexLow_throwsException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlaySkipCard_multipleSkipCards_shouldRemoveCorrectIndex()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayAttackWrapAroundGoesToZero()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlayXRayCard_notAnXRayCard_throwsException()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlayCatCard_differentCatTypes_throwsException()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlayXRayCard_onlySelfAlive_throwsException()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testResetNopeStack_clearsTheNopeList()" classname="domain.GameTest" time="0.0"/>
+  <testcase name="testPlayNameChange_invalidStringWithSpace()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlaySkipCard_indexTooLarge_shouldThrowException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayShuffle_zeroTimes_deckUnchanged()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testStartAttackPhase_withNumberOfAttacksAndAlivePlayers()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlaySkipCard_invalidNegativeIndex_shouldThrowException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayXRayCard_nextPlayerHasNoCards_returnsNull()" classname="domain.GameTest" time="0.004"/>
+  <testcase name="testPlayShuffle_twoShuffle_shouldCallShuffleDeckTwice()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayXRayCard_validCase_returnsFirstCard()" classname="domain.GameTest" time="0.0"/>
+  <testcase name="testPlayReverseCard_invalidPlayerIndexHigh_throwsException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayCatCard_sameIndex_shouldThrowNoCatPairException()" classname="domain.GameTest" time="0.005"/>
+  <testcase name="testGetAttacked_defaultShouldBeFalse()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testDrawCardReturnsCard()" classname="domain.GameTest" time="0.0"/>
+  <testcase name="[1] -1" classname="domain.GameTest" time="0.002"/>
+  <testcase name="[2] 4" classname="domain.GameTest" time="0.003"/>
+  <testcase name="[1] -1" classname="domain.GameTest" time="0.002"/>
+  <testcase name="[2] 4" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayNope_nopeStackOdd_returnsFalse()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayDefuse_playerThreeInsertFive()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayCatCard_index1Greater_removesInOrder_withMockRandom()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="[1] 1, 1, ABCabc012" classname="domain.GameTest" time="0.002"/>
+  <testcase name="[2] 0, 0, Player123" classname="domain.GameTest" time="0.002"/>
+  <testcase name="[3] 3, 3, NewName456" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlaySuper_cardIndexAtUpperBoundMinusOne_shouldSucceed()" classname="domain.GameTest" time="0.003"/>
+  <testcase name="testPlayXRayCard_nextPlayerDead_shouldRevealNextAlivePlayerCard()" classname="domain.GameTest" time="0.0"/>
+  <testcase name="testPlaySeeTheFuture_deckFiveCards_returnsTopTwoCardTypes()" classname="domain.GameTest" time="0.004"/>
+  <testcase name="testPlaySkipCard_playerIndexNegative_throwsException()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayCatCard_stolenCardAddedToCurrentHand()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlaySeeTheFuture_deckOneCard_returnsOneCardType()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayXRayCard_invalidCardIndex_negativeIndex_throwsException()" classname="domain.GameTest" time="0.002"/>
+  <testcase name="[1] -1" classname="domain.GameTest" time="0.002"/>
+  <testcase name="[2] 4" classname="domain.GameTest" time="0.002"/>
+  <testcase name="[1] -1" classname="domain.GameTest" time="0.001"/>
+  <testcase name="[2] 4" classname="domain.GameTest" time="0.004"/>
+  <testcase name="[1] -1" classname="domain.GameTest" time="0.002"/>
+  <testcase name="[2] 4" classname="domain.GameTest" time="0.002"/>
+  <testcase name="testPlaySuper_cardIndexAtZero_shouldSucceed()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayAttackTransferUpdatesTurnsCorrectly()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testGetCurPlayerNumOfTurns_nonZero()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testSetTurnToTargetedIndexIfAttackOccurred_callsIncrementIfTargetDead()" classname="domain.GameTest" time="0.001"/>
+  <testcase name="testPlayAttackSkipsMiddleDeadPlayer()" classname="domain.GameTest" time="0.002"/>
+  <system-out><![CDATA[You decided to play a See the Future Card.
+The future 2 card(s) in the deck are:
+[ Skip ]
+[ Skip ]
+Before: [ATTACK, SKIP, SHUFFLE]
+After:  [ATTACK, SHUFFLE, SKIP]
+You decided to play a See the Future Card.
+The future 0 card(s) in the deck are:
+You decided to play a See the Future Card.
+The future 2 card(s) in the deck are:
+[ Skip ]
+[ Skip ]
+You decided to play a See the Future Card.
+The future 1 card(s) in the deck are:
+[ Attack ]
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

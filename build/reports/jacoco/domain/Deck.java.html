@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Deck.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">course-project</a> &gt; <a href="index.source.html" class="el_package">domain</a> &gt; <span class="el_source">Deck.java</span></div><h1>Deck.java</h1><pre class="source lang-java linenums">package domain;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+public class Deck {
+	private List&lt;Card&gt; deckPile;
+	private Random rand;
+	private int maxDeckSize;
+	private Instantiator instantiator;
+
+	private static final String DECK_FULL_EXCEPTION = &quot;Deck is full, cannot insert more cards.&quot;;
+	private static final String DRAW_FROM_EMPTY_DECK_EXCEPTION =
+		&quot;Cannot draw card from empty deck.&quot;;
+	private static final String NEGATIVE_INDEX_EXCEPTION =
+		&quot;Invalid index. Cannot insert into negative index.&quot;;
+	private static final String INDEX_GREATER_THAN_DECK_SIZE_EXCEPTION =
+		&quot;Invalid index. Cannot insert into index greater than deck size.&quot;;
+	private static final String MISMATCH_ORDER_SIZE_EXCEPTION =
+		&quot;Mismatch: The number of indices (%d) does not match the number of cards (%d).&quot;;
+	private static final String INDEX_OUT_OF_RANGE_EXCEPTION =
+		&quot;Index out of range: %d. Valid range is 0 to %d.&quot;;
+
+
+	public Deck(List&lt;Card&gt; deckPile, Random rand, int maxDeckSize,
+<span class="fc" id="L27">				Instantiator instantiator) {</span>
+
+<span class="fc" id="L29">		this.deckPile = new ArrayList&lt;&gt;(deckPile);</span>
+
+<span class="fc" id="L31">		this.rand = new Random(rand.nextLong());</span>
+
+<span class="fc" id="L33">		this.maxDeckSize = maxDeckSize;</span>
+<span class="fc" id="L34">		this.instantiator = instantiator;</span>
+<span class="fc" id="L35">	}</span>
+
+
+<span class="fc" id="L38">		public Deck(Deck other) {</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">		if (other == null) {</span>
+<span class="fc" id="L40">			System.err.println(&quot;Warning: Attempted to copy null Deck.&quot;);</span>
+<span class="fc" id="L41">			this.deckPile = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L42">			this.rand = new Random();</span>
+<span class="fc" id="L43">			this.maxDeckSize = 52;</span>
+<span class="fc" id="L44">			this.instantiator = new Instantiator();</span>
+<span class="fc" id="L45">			return;</span>
+		}
+<span class="fc bfc" id="L47" title="All 2 branches covered.">		this.deckPile = other.deckPile != null ?</span>
+<span class="fc" id="L48">				new ArrayList&lt;&gt;(other.deckPile) : new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L49" title="All 2 branches covered.">		this.rand = other.rand != null ? other.rand : new Random();</span>
+<span class="fc" id="L50">		this.maxDeckSize = other.maxDeckSize;</span>
+<span class="fc" id="L51">		this.instantiator = other.instantiator</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">				!= null ? other.instantiator : new Instantiator();</span>
+<span class="fc" id="L53">	}</span>
+
+
+
+
+
+	public int getDeckSize() {
+<span class="fc" id="L60">		return deckPile.size();</span>
+	}
+
+	public Card getCardAtIndex(int index) {
+<span class="fc" id="L64">		return deckPile.get(index);</span>
+	}
+
+	public void initializeDeck(int numberOfPlayers) {
+<span class="fc" id="L68">		final int cardAddedFiveTimes = 5;</span>
+<span class="fc" id="L69">		final int cardAddedFourTimes = 4;</span>
+<span class="fc" id="L70">		final int cardAddedThreeTimes = 3;</span>
+<span class="fc" id="L71">		final int cardAddedTwoTimes = 2;</span>
+<span class="fc" id="L72">		insertCard(CardType.NOPE, cardAddedFourTimes, false);</span>
+<span class="fc" id="L73">		insertCard(CardType.ATTACK, cardAddedThreeTimes, false);</span>
+<span class="fc" id="L74">		insertCard(CardType.SHUFFLE, cardAddedThreeTimes, false);</span>
+<span class="fc" id="L75">		insertCard(CardType.SKIP, cardAddedThreeTimes, false);</span>
+<span class="fc" id="L76">		insertCard(CardType.SEE_THE_FUTURE, cardAddedThreeTimes, false);</span>
+<span class="fc" id="L77">		insertCard(CardType.CAT_ONE, cardAddedFourTimes, false);</span>
+<span class="fc" id="L78">		insertCard(CardType.CAT_TWO, cardAddedFourTimes, false);</span>
+<span class="fc" id="L79">		insertCard(CardType.CAT_THREE, cardAddedFourTimes, false);</span>
+<span class="fc" id="L80">		insertCard(CardType.CAT_FOUR, cardAddedFourTimes, false);</span>
+<span class="fc" id="L81">		insertCard(CardType.X_RAY, cardAddedThreeTimes, false);</span>
+<span class="fc" id="L82">		insertCard(CardType.NAME_CAT, cardAddedThreeTimes, false);</span>
+<span class="fc" id="L83">		insertCard(CardType.SUPER, cardAddedTwoTimes, false);</span>
+<span class="fc" id="L84">		insertCard(CardType.REVERSE, cardAddedThreeTimes, false);</span>
+<span class="fc" id="L85">		insertCard(CardType.DEFUSE, cardAddedFiveTimes - numberOfPlayers, false);</span>
+<span class="fc" id="L86">	}</span>
+
+
+	public void shuffleDeck(){
+<span class="fc" id="L90">		int totalCards = deckPile.size();</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">		while (totalCards &gt; 1){</span>
+<span class="fc" id="L92">			totalCards--;</span>
+<span class="fc" id="L93">			int randomIndex = rand.nextInt(totalCards + 1);</span>
+<span class="fc" id="L94">			Card swapTemp = deckPile.get(totalCards);</span>
+<span class="fc" id="L95">			deckPile.set(totalCards, deckPile.get(randomIndex));</span>
+<span class="fc" id="L96">			deckPile.set(randomIndex, swapTemp);</span>
+
+<span class="fc" id="L98">		}</span>
+<span class="fc" id="L99">	}</span>
+
+
+	public void insertCard(CardType cardType, int numberOfCards, boolean bottom) {
+<span class="fc bfc" id="L103" title="All 2 branches covered.">		if (addedOutOfBounds(numberOfCards)) {</span>
+<span class="fc" id="L104">			throw new UnsupportedOperationException</span>
+			(DECK_FULL_EXCEPTION);
+		}
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		if (!bottom) {</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">			for (int i = 0; i &lt; numberOfCards; i++) {</span>
+<span class="fc" id="L109">				deckPile.add(deckPile.size(), instantiator.createCard(cardType));</span>
+			}
+		} else {
+<span class="fc bfc" id="L112" title="All 2 branches covered.">			for (int i = 0; i &lt; numberOfCards; i++) {</span>
+<span class="fc" id="L113">				deckPile.add(0, instantiator.createCard(cardType));</span>
+			}
+		}
+<span class="fc" id="L116">	}</span>
+
+	public Card drawCard() {
+<span class="fc bfc" id="L119" title="All 2 branches covered.">		if (this.deckPile.isEmpty()) {</span>
+<span class="fc" id="L120">			throw new UnsupportedOperationException(DRAW_FROM_EMPTY_DECK_EXCEPTION);</span>
+		}
+		else {
+<span class="fc" id="L123">			return this.deckPile.remove(0);</span>
+		}
+	}
+
+	// for restarting the game, return the number of exploding kittens removed
+	public int removeExplodingKittens() {
+<span class="fc" id="L129">		int counter = 0;</span>
+<span class="fc bfc" id="L130" title="All 2 branches covered.">		for (int index = 0; index &lt; getDeckSize(); index++) {</span>
+<span class="fc bfc" id="L131" title="All 2 branches covered.">			if (checkIfExplodingKitten(index)) {</span>
+<span class="fc" id="L132">				counter++;</span>
+<span class="fc" id="L133">				deckPile.remove(index);</span>
+<span class="fc" id="L134">				index--;</span>
+			}
+		}
+<span class="fc" id="L137">		return counter;</span>
+	}
+
+
+	public void insertExplodingKittenAtIndex(int indexToInsert, Card explodingKittenCard) {
+<span class="fc bfc" id="L142" title="All 2 branches covered.">		if (indexToInsert &lt; 0) {</span>
+<span class="fc" id="L143">			throw new UnsupportedOperationException</span>
+					(NEGATIVE_INDEX_EXCEPTION);
+<span class="fc bfc" id="L145" title="All 2 branches covered.">		} else if (indexToInsert &gt; deckPile.size()) {</span>
+<span class="fc" id="L146">			throw new UnsupportedOperationException</span>
+					(INDEX_GREATER_THAN_DECK_SIZE_EXCEPTION);
+		} else {
+<span class="fc" id="L149">			deckPile.add(indexToInsert, explodingKittenCard);</span>
+		}
+<span class="fc" id="L151">	}</span>
+
+
+	private boolean addedOutOfBounds(int numberOfCards) {
+<span class="fc bfc" id="L155" title="All 2 branches covered.">		return (deckPile.size() + numberOfCards) &gt; maxDeckSize;</span>
+	}
+
+	private boolean checkIfExplodingKitten(int index) {
+<span class="fc bfc" id="L159" title="All 2 branches covered.">		return deckPile.get(index).getCardType() == CardType.EXPLODING_KITTEN;</span>
+	}
+
+}
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

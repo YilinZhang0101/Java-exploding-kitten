@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Player.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">course-project</a> &gt; <a href="index.source.html" class="el_package">domain</a> &gt; <span class="el_source">Player.java</span></div><h1>Player.java</h1><pre class="source lang-java linenums">package domain;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Player {
+	private int playerID;
+	private List&lt;Card&gt; hand;
+	private boolean isDead;
+	private String playerName;
+
+	private static final String MUST_ADD_DEFUSE_CARD_EXCEPTION = &quot;Must Add Defuse Card&quot;;
+	private static final String INVALID_INDEX_EXCEPTION = &quot;Invalid Index&quot;;
+	private static final String NO_CARD_FOUND_EXCEPTION = &quot;No Card Found&quot;;
+
+<span class="fc" id="L16">	public Player(int playerID, String playerName, Instantiator instantiator) {</span>
+<span class="fc" id="L17">		this.playerID = playerID;</span>
+<span class="fc" id="L18">		this.playerName = playerName;</span>
+<span class="fc" id="L19">		this.hand = instantiator.createCardList();</span>
+<span class="fc" id="L20">		this.isDead = false;</span>
+<span class="fc" id="L21">	}</span>
+
+	public int getPlayerID() {
+<span class="fc" id="L24">		return playerID;</span>
+	}
+
+	public String getPlayerName() {
+<span class="fc" id="L28">		return playerName;</span>
+	}
+
+	public List&lt;Card&gt; getHand() {
+<span class="fc" id="L32">		return new ArrayList&lt;&gt;(hand);</span>
+	}
+
+	public void setPlayerName(String playerName) {
+<span class="fc" id="L36">		this.playerName = playerName;</span>
+<span class="fc" id="L37">	}</span>
+
+	public void addDefuse(Card defuse) {
+<span class="fc bfc" id="L40" title="All 2 branches covered.">		if (defuse.getCardType() != CardType.DEFUSE) {</span>
+<span class="fc" id="L41">			throw new IllegalArgumentException(MUST_ADD_DEFUSE_CARD_EXCEPTION);</span>
+		}
+<span class="fc" id="L43">		hand.add(defuse);</span>
+<span class="fc" id="L44">	}</span>
+
+	public void addCardToHand(Card card) {
+<span class="fc" id="L47">		hand.add(card);</span>
+<span class="fc" id="L48">	}</span>
+
+	public boolean hasCard(CardType cardType) {
+<span class="fc bfc" id="L51" title="All 2 branches covered.">		for (Card card : hand) {</span>
+<span class="fc bfc" id="L52" title="All 2 branches covered.">			if (card.getCardType() == cardType) {</span>
+<span class="fc" id="L53">				return true;</span>
+			}
+<span class="fc" id="L55">		}</span>
+<span class="fc" id="L56">		return false;</span>
+	}
+
+	public int getHandSize() {
+<span class="fc" id="L60">		return hand.size();</span>
+	}
+
+	public Card getCardAt(int index) {
+<span class="fc bfc" id="L64" title="All 4 branches covered.">		if (index &lt; 0 || index &gt;= getHandSize()) {</span>
+<span class="fc" id="L65">			throw new IllegalArgumentException(INVALID_INDEX_EXCEPTION);</span>
+		}
+<span class="fc" id="L67">		return hand.get(index);</span>
+	}
+
+	public int getIndexOfCard(CardType cardType) {
+<span class="fc bfc" id="L71" title="All 2 branches covered.">		for (int i = 0; i &lt; getHandSize(); i++) {</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">			if (hand.get(i).getCardType() == cardType) {</span>
+<span class="fc" id="L73">				return i;</span>
+			}
+		}
+<span class="fc" id="L76">		throw new IllegalArgumentException(NO_CARD_FOUND_EXCEPTION);</span>
+	}
+
+	public CardType removeCardFromHandAtIndex(int index) {
+<span class="fc bfc" id="L80" title="All 4 branches covered.">		if (index &lt; 0 || index &gt;= getHandSize()) {</span>
+<span class="fc" id="L81">			throw new IllegalArgumentException(NO_CARD_FOUND_EXCEPTION);</span>
+		}
+<span class="fc" id="L83">		CardType cardType = hand.get(index).getCardType();</span>
+<span class="fc" id="L84">		hand.remove(index);</span>
+<span class="fc" id="L85">		return cardType;</span>
+	}
+
+	public int checkNumberOfCardsInHand(CardType cardType) {
+<span class="fc" id="L89">		int catCounter = 0;</span>
+<span class="fc bfc" id="L90" title="All 2 branches covered.">		for (Card card : hand) {</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">			if (card.getCardType() == cardType) {</span>
+<span class="fc" id="L92">				catCounter++;</span>
+			}
+<span class="fc" id="L94">		}</span>
+<span class="fc" id="L95">		return catCounter;</span>
+	}
+	public boolean getIsDead() {
+
+<span class="fc" id="L99">		return isDead;</span>
+	}
+	public void setIsDead() {
+
+<span class="fc" id="L103">		isDead = true;</span>
+<span class="fc" id="L104">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

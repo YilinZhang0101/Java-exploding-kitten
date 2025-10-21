@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">course-project</a> &gt; <a href="index.source.html" class="el_package">ui</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package ui;
+
+import domain.*;
+
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.text.MessageFormat;
+
+<span class="nc" id="L9">public class Main {</span>
+	private static int getIntInput(Scanner scanner, ResourceBundle messages, int min, int max) {
+		while (true) {
+			try {
+<span class="nc" id="L13">				String input = scanner.nextLine().trim();</span>
+<span class="nc bnc" id="L14" title="All 2 branches missed.">				if (input.isEmpty()) {</span>
+<span class="nc" id="L15">					System.out.println(messages.getString(&quot;pleaseEnterNumber&quot;));</span>
+<span class="nc" id="L16">					continue;</span>
+				}
+<span class="nc" id="L18">				int value = Integer.parseInt(input);</span>
+<span class="nc bnc" id="L19" title="All 4 branches missed.">				if (value &gt;= min &amp;&amp; value &lt;= max) {</span>
+<span class="nc" id="L20">					return value;</span>
+				}
+<span class="nc" id="L22">				System.out.println(MessageFormat.format(</span>
+<span class="nc" id="L23">					messages.getString(&quot;invalidNumberRange&quot;), min, max));</span>
+<span class="nc" id="L24">			} catch (NumberFormatException e) {</span>
+<span class="nc" id="L25">				System.out.println(messages.getString(&quot;pleaseEnterNumber&quot;));</span>
+<span class="nc" id="L26">			}</span>
+		}
+	}
+
+	private static String getValidPlayerName(Scanner scanner,
+					ResourceBundle messages, int playerNumber) {
+		while (true) {
+<span class="nc" id="L33">			System.out.print(MessageFormat.format(</span>
+<span class="nc" id="L34">				messages.getString(&quot;enterPlayerName&quot;), playerNumber));</span>
+<span class="nc" id="L35">			String name = scanner.nextLine().trim();</span>
+			
+			// Check if name is empty or too long
+<span class="nc bnc" id="L38" title="All 4 branches missed.">			if (name.isEmpty() || name.length() &gt; 10) {</span>
+<span class="nc" id="L39">				System.out.println(messages.getString(&quot;invalidNameLength&quot;));</span>
+<span class="nc" id="L40">				continue;</span>
+			}
+			
+			// Check if name contains spaces
+<span class="nc bnc" id="L44" title="All 2 branches missed.">			if (name.contains(&quot; &quot;)) {</span>
+<span class="nc" id="L45">				System.out.println(messages.getString(&quot;nameCannotContainSpaces&quot;));</span>
+<span class="nc" id="L46">				continue;</span>
+			}
+			
+			// Check if name contains only letters and numbers
+<span class="nc bnc" id="L50" title="All 2 branches missed.">			if (!name.matches(&quot;^[A-Za-z0-9]+$&quot;)) {</span>
+<span class="nc" id="L51">				System.out.println(messages.getString(&quot;invalidNameFormat&quot;));</span>
+<span class="nc" id="L52">				continue;</span>
+			}
+			
+<span class="nc" id="L55">			return name;</span>
+		}
+	}
+
+	public static void main(String[] args) {
+<span class="nc" id="L60">		Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);</span>
+<span class="nc" id="L61">		Instantiator instantiator = new Instantiator();</span>
+		
+		// Language selection
+<span class="nc" id="L64">		System.out.println(&quot;Select language / 选择语言:&quot;);</span>
+<span class="nc" id="L65">		System.out.println(&quot;1. English&quot;);</span>
+<span class="nc" id="L66">		System.out.println(&quot;2. 中文&quot;);</span>
+<span class="nc" id="L67">		System.out.print(&quot;Enter choice (1-2) / 输入选择(1-2): &quot;);</span>
+<span class="nc" id="L68">		int langChoice = getIntInput(scanner, ResourceBundle.getBundle(&quot;message&quot;), 1, 2);</span>
+<span class="nc bnc" id="L69" title="All 2 branches missed.">		Locale locale = langChoice == 1 ? Locale.ENGLISH : Locale.CHINESE;</span>
+<span class="nc" id="L70">		ResourceBundle messages = ResourceBundle.getBundle(&quot;message&quot;, locale);</span>
+		
+<span class="nc" id="L72">		System.out.println(messages.getString(&quot;welcome&quot;));</span>
+<span class="nc" id="L73">		System.out.print(messages.getString(&quot;enterPlayers&quot;));</span>
+<span class="nc" id="L74">		int numOfPlayers = getIntInput(scanner, messages, 2, 4);</span>
+
+		// Create players list
+<span class="nc" id="L77">		Player[] players = new Player[numOfPlayers];</span>
+<span class="nc bnc" id="L78" title="All 2 branches missed.">		for (int i = 0; i &lt; numOfPlayers; i++) {</span>
+<span class="nc" id="L79">			String name = getValidPlayerName(scanner, messages, i + 1);</span>
+<span class="nc" id="L80">			players[i] = new Player(i, name, instantiator);</span>
+		}
+
+		// Create and initialize deck
+<span class="nc" id="L84">		List&lt;Card&gt; emptyDeck = new ArrayList&lt;&gt;();</span>
+<span class="nc" id="L85">		Deck deck = new Deck(emptyDeck, instantiator.createRandom(), 52, instantiator);</span>
+<span class="nc" id="L86">		deck.initializeDeck(numOfPlayers);</span>
+<span class="nc" id="L87">		deck.shuffleDeck();</span>
+
+		// Deal 5 cards to each player
+<span class="nc bnc" id="L90" title="All 2 branches missed.">		for (int i = 0; i &lt; numOfPlayers; i++) {</span>
+<span class="nc bnc" id="L91" title="All 2 branches missed.">			for (int j = 0; j &lt; 5; j++) {</span>
+<span class="nc" id="L92">				players[i].addCardToHand(deck.drawCard());</span>
+			}
+		}
+		// Give each player 1 Defuse card
+<span class="nc bnc" id="L96" title="All 2 branches missed.">		for (int i = 0; i &lt; numOfPlayers; i++) {</span>
+<span class="nc" id="L97">			players[i].addDefuse(instantiator.createCard(CardType.DEFUSE));</span>
+		}
+		// Add (numOfPlayers-1) Exploding Kittens back
+<span class="nc bnc" id="L100" title="All 2 branches missed.">		for (int i = 0; i &lt; numOfPlayers - 1; i++) {</span>
+<span class="nc" id="L101">			deck.insertExplodingKittenAtIndex(</span>
+<span class="nc" id="L102">					deck.getDeckSize(),</span>
+<span class="nc" id="L103">					instantiator.createCard(CardType.EXPLODING_KITTEN)</span>
+			);
+		}
+<span class="nc" id="L106">		deck.shuffleDeck();</span>
+
+<span class="nc" id="L108">		System.out.println(messages.getString(&quot;setupComplete&quot;));</span>
+
+		// Start the game using GameUI
+<span class="nc" id="L111">		Random rand = new Random();</span>
+<span class="nc" id="L112">		Game game = new Game(numOfPlayers, deck, players, rand);</span>
+<span class="nc" id="L113">		GameUI gameUI = new GameUI(game, messages);</span>
+<span class="nc" id="L114">		gameUI.startGame();</span>
+<span class="nc" id="L115">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
